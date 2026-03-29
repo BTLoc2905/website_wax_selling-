@@ -1,8 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./Admin-label.css" />
     <!-- Font Awesome local -->
     <link
       rel="stylesheet"
@@ -14,7 +15,7 @@
       (function () {
         try {
           const u = JSON.parse(
-            sessionStorage.getItem("session.user") || "null"
+            sessionStorage.getItem("session.user") || "null",
           );
           if (!u || u.role !== "admin") location.replace("./login.html");
         } catch {
@@ -35,99 +36,8 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
-
-    <style>
-      .page {
-        padding: 14px 16px;
-      }
-      .page-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin: 0 0 12px;
-      }
-      .page-header h1 {
-        font-size: 30px;
-        margin: 0;
-        color: #000;
-      }
-      .actions {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        border: 1px solid #e5e7eb;
-        border-radius: 10px;
-        padding: 10px 12px;
-        background: #fff;
-        cursor: pointer;
-        font-weight: 700;
-      }
-      .btn.primary {
-        background: #1f235a;
-        color: #fff;
-        border-color: #1f235a;
-      }
-      .input {
-        border: 1px solid #e5e7eb;
-        border-radius: 10px;
-        padding: 8px 10px;
-        min-width: 160px;
-        background: #fff;
-        color: #111;
-        outline: none;
-        font-size: 14px;
-      }
-      .toolbar {
-        display: flex;
-        gap: 10px;
-        align-items: center;
-        margin: 12px 0;
-        flex-wrap: wrap;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        background: #fff;
-        border-radius: 14px;
-        overflow: hidden;
-      }
-      thead td {
-        background: #f8fafc;
-        font-weight: 800;
-        color: #111;
-        border-bottom: 1px solid #e5e7eb;
-      }
-      td {
-        padding: 10px 12px;
-        border-bottom: 1px solid #f0f2f5;
-        vertical-align: middle;
-        font-size: 14px;
-      }
-      tr:hover {
-        background: #fafafa;
-      }
-      .btn-action {
-        padding: 6px 10px;
-        border-radius: 8px;
-        font-weight: 700;
-        text-decoration: none;
-        border: 1px solid #e5e7eb;
-        background: #fff;
-      }
-      .margin-input {
-        text-align: right;
-      }
-      .price-display {
-        font-weight: 700;
-      }
-    </style>
-      <link rel="stylesheet" href="../assets/css/clean-styles.css" />
-</head>
+    <link rel="stylesheet" href="../assets/css/clean-styles.css" />
+  </head>
 
   <body>
     <div class="container">
@@ -199,31 +109,16 @@
 
           <hr />
 
-          <li class="welcome-admin-tile inline-clean-4" >
-            <div
-              
-             class="inline-clean-5">
+          <li class="welcome-admin-tile inline-clean-4">
+            <div class="inline-clean-5">
               <!-- Avatar tròn có chữ cái đầu -->
-              <div
-                id="sb-admin-avatar"
-                
-               class="inline-clean-6">
-                A
-              </div>
+              <div id="sb-admin-avatar" class="inline-clean-6">A</div>
 
               <!-- Tên + role -->
-              <div
-                
-               class="inline-clean-7">
-                <span
-                  id="sb-admin-username"
-                  
-                   class="inline-clean-8">admin</span
-                >
-                <span
-                  id="sb-admin-role"
-                  
-                   class="inline-clean-9">Quản trị viên</span
+              <div class="inline-clean-7">
+                <span id="sb-admin-username" class="inline-clean-8">admin</span>
+                <span id="sb-admin-role" class="inline-clean-9"
+                  >Quản trị viên</span
                 >
               </div>
             </div>
@@ -262,13 +157,13 @@
             type="text"
             placeholder="Tìm theo mã / tên sản phẩm..."
           />
-          <select id="filter-cat" class="input inline-clean-30" >
+          <select id="filter-cat" class="input inline-clean-30">
             <option value="">— Tất cả loại —</option>
           </select>
         </div>
 
         <div class="details">
-          <div class="recentOrders inline-clean-10" >
+          <div class="recentOrders inline-clean-10">
             <div class="cardHeader"><h2>Bảng giá sản phẩm</h2></div>
             <table>
               <thead>
@@ -286,12 +181,7 @@
               </thead>
               <tbody id="pricing-body">
                 <tr>
-                  <td
-                    colspan="9"
-                    
-                   class="inline-clean-11">
-                    Đang tải…
-                  </td>
+                  <td colspan="9" class="inline-clean-11">Đang tải…</td>
                 </tr>
               </tbody>
             </table>

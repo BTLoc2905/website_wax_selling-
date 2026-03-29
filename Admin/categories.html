@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
@@ -17,7 +17,7 @@
       (function () {
         try {
           const u = JSON.parse(
-            sessionStorage.getItem("session.user") || "null"
+            sessionStorage.getItem("session.user") || "null",
           );
           if (!u || u.role !== "admin") location.replace("./login.html");
         } catch {
@@ -28,152 +28,10 @@
 
     <title>Quản lý danh mục | Nobility 1800s Admin</title>
     <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="./Admin-label.css" />
 
-    <style>
-      .page {
-        padding: 14px 16px;
-      }
-      .page-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin: 0 0 12px;
-      }
-      .page-header h1 {
-        font-size: 30px;
-        color: #000;
-        margin: 0;
-      }
-      .actions {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        border: 1px solid #e5e7eb;
-        border-radius: 10px;
-        padding: 10px 12px;
-        background: #fff;
-        cursor: pointer;
-        font-weight: 700;
-      }
-      .btn.primary {
-        background: #1f235a;
-        color: #fff;
-        border-color: #1f235a;
-      }
-      .input {
-        border: 1px solid #e5e7eb;
-        border-radius: 10px;
-        padding: 10px 12px;
-        background: #fff;
-        min-width: 220px;
-        outline: none;
-      }
-      .toolbar {
-        display: flex;
-        gap: 10px;
-        align-items: center;
-        margin: 12px 0;
-        flex-wrap: wrap;
-      }
-
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        background: #fff;
-        border-radius: 14px;
-        overflow: hidden;
-      }
-      thead td {
-        background: #f8fafc;
-        font-weight: 800;
-        color: #111;
-        border-bottom: 1px solid #e5e7eb;
-      }
-      td {
-        padding: 12px;
-        border-bottom: 1px solid #f0f2f5;
-        vertical-align: middle;
-      }
-      tr:hover {
-        background: #fafafa;
-      }
-      .badge {
-        display: inline-block;
-        padding: 3px 8px;
-        border-radius: 999px;
-        font-size: 12px;
-        border: 1px solid #e5e7eb;
-        color: #6b7280;
-      }
-
-      /* Drawer */
-      .drawer-backdrop {
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.35);
-        display: none;
-        z-index: 998;
-      }
-      .drawer-backdrop.show {
-        display: block;
-      }
-      .drawer {
-        position: fixed;
-        top: 0;
-        right: 0;
-        height: 100dvh;
-        width: min(440px, 92vw);
-        background: #fff;
-        border-left: 1px solid #e5e7eb;
-        z-index: 999;
-        transform: translateX(100%);
-        transition: transform 0.25s ease;
-        display: flex;
-        flex-direction: column;
-        box-shadow: -24px 0 60px rgba(0, 0, 0, 0.08);
-      }
-      .drawer.open {
-        transform: translateX(0);
-      }
-      .drawer .cardHeader {
-        padding: 14px 16px;
-        border-bottom: 1px solid #eef2f7;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .drawer .drawer-body {
-        padding: 12px 14px;
-        overflow: auto;
-      }
-      .close-x {
-        appearance: none;
-        border: 1px solid #e5e7eb;
-        background: #fff;
-        border-radius: 10px;
-        padding: 8px 10px;
-        cursor: pointer;
-        font-weight: 700;
-      }
-      .form-col label.small {
-        font-size: 12px;
-        color: #6b7280;
-        margin: 10px 0 6px;
-        display: block;
-      }
-      .help {
-        color: #6b7280;
-        font-size: 12px;
-        margin: 4px 0 10px;
-      }
-    </style>
-      <link rel="stylesheet" href="../assets/css/clean-styles.css" />
-</head>
+    <link rel="stylesheet" href="../assets/css/clean-styles.css" />
+  </head>
 
   <body>
     <div class="container">
@@ -245,31 +103,16 @@
 
           <hr />
 
-          <li class="welcome-admin-tile inline-clean-4" >
-            <div
-              
-             class="inline-clean-5">
+          <li class="welcome-admin-tile inline-clean-4">
+            <div class="inline-clean-5">
               <!-- Avatar tròn có chữ cái đầu -->
-              <div
-                id="sb-admin-avatar"
-                
-               class="inline-clean-6">
-                A
-              </div>
+              <div id="sb-admin-avatar" class="inline-clean-6">A</div>
 
               <!-- Tên + role -->
-              <div
-                
-               class="inline-clean-7">
-                <span
-                  id="sb-admin-username"
-                  
-                   class="inline-clean-8">admin</span
-                >
-                <span
-                  id="sb-admin-role"
-                  
-                   class="inline-clean-9">Quản trị viên</span
+              <div class="inline-clean-7">
+                <span id="sb-admin-username" class="inline-clean-8">admin</span>
+                <span id="sb-admin-role" class="inline-clean-9"
+                  >Quản trị viên</span
                 >
               </div>
             </div>
@@ -303,7 +146,7 @@
         </div>
 
         <div class="details">
-          <div class="recentOrders inline-clean-10" >
+          <div class="recentOrders inline-clean-10">
             <div class="cardHeader">
               <h2>Danh sách danh mục</h2>
               <span id="cat-count" class="badge">0 danh mục</span>
@@ -319,12 +162,7 @@
               </thead>
               <tbody id="cat-body">
                 <tr>
-                  <td
-                    colspan="3"
-                    
-                   class="inline-clean-11">
-                    Đang tải…
-                  </td>
+                  <td colspan="3" class="inline-clean-11">Đang tải…</td>
                 </tr>
               </tbody>
             </table>
@@ -336,7 +174,7 @@
       <div id="drawer-backdrop" class="drawer-backdrop"></div>
       <aside id="cat-drawer" class="drawer" aria-hidden="true">
         <div class="cardHeader">
-          <h2 id="form-title"  class="inline-clean-12">Thêm danh mục</h2>
+          <h2 id="form-title" class="inline-clean-12">Thêm danh mục</h2>
           <button type="button" class="close-x" id="btn-close-drawer">✕</button>
         </div>
         <div class="drawer-body form-col">
@@ -365,9 +203,7 @@
               sử dụng.
             </div>
 
-            <div
-              
-             class="inline-clean-13">
+            <div class="inline-clean-13">
               <button class="btn primary" type="submit">Lưu</button>
               <button class="btn" id="btn-cancel" type="button">Hủy</button>
             </div>

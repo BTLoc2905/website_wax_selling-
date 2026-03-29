@@ -1,8 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./Admin-label.css" />
     <!-- Font Awesome (relative path) -->
     <link
       rel="stylesheet"
@@ -14,7 +15,7 @@
       (function () {
         try {
           const u = JSON.parse(
-            sessionStorage.getItem("session.user") || "null"
+            sessionStorage.getItem("session.user") || "null",
           );
           if (!u || u.role !== "admin") location.replace("./login.html");
         } catch {
@@ -35,187 +36,8 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
-
-    <style>
-      .page {
-        padding: 14px 16px;
-      }
-      .page-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin: 0 0 12px;
-      }
-      .page-header h1 {
-        font-size: 30px;
-        margin: 0;
-        color: #000;
-      }
-      .actions {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        border: 1px solid #e5e7eb;
-        border-radius: 10px;
-        padding: 10px 12px;
-        background: #fff;
-        cursor: pointer;
-        font-weight: 700;
-        font-size: 13px;
-      }
-      .btn.primary {
-        background: #1f235a;
-        color: #fff;
-        border-color: #1f235a;
-      }
-      .btn.danger {
-        background: #ef4444;
-        color: #fff;
-        border-color: #ef4444;
-      }
-      .btn.icon {
-        padding: 8px 10px;
-      }
-      .toolbar {
-        display: flex;
-        gap: 10px;
-        align-items: center;
-        margin: 12px 0;
-        flex-wrap: wrap;
-      }
-      .input {
-        border: 1px solid #e5e7eb;
-        border-radius: 10px;
-        padding: 9px 11px;
-        min-width: 220px;
-        background: #fff;
-        color: #111;
-        outline: none;
-        font-size: 13px;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        background: #fff;
-        border-radius: 14px;
-        overflow: hidden;
-        font-size: 13px;
-      }
-      thead td {
-        background: #f8fafc;
-        font-weight: 800;
-        color: #111;
-        border-bottom: 1px solid #e5e7eb;
-      }
-      td {
-        padding: 10px 10px;
-        border-bottom: 1px solid #f3f4f6;
-        vertical-align: middle;
-      }
-      tr:hover {
-        background: #fafafa;
-      }
-      .status {
-        display: inline-block;
-        padding: 4px 8px;
-        border-radius: 999px;
-        font-size: 11px;
-        border: 1px solid #e5e7eb;
-      }
-      .status.active {
-        background: #ecfdf5;
-        border-color: #a7f3d0;
-        color: #065f46;
-      }
-      .status.locked {
-        background: #fef2f2;
-        border-color: #fecaca;
-        color: #991b1b;
-      }
-      .chip {
-        display: inline-block;
-        border: 1px solid #e5e7eb;
-        border-radius: 999px;
-        padding: 2px 8px;
-        font-size: 11px;
-        background: #f9fafb;
-        color: #111827;
-      }
-      .empty {
-        color: #9aa3ad;
-        text-align: center;
-        padding: 20px;
-      }
-      .modal {
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.35);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        z-index: 999;
-      }
-      .modal.show {
-        display: flex;
-      }
-      .card {
-        background: #fff;
-        border: 1px solid #e5e7eb;
-        border-radius: 16px;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
-        width: 100%;
-        max-width: 720px;
-      }
-      .card .card-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 14px 16px;
-        border-bottom: 1px solid #eef2f7;
-      }
-      .card .card-body {
-        padding: 16px;
-      }
-      .grid-2 {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-      @media (min-width: 720px) {
-        .grid-2 {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-      label.small {
-        font-size: 11px;
-        color: #6b7280;
-        margin-bottom: 4px;
-        display: block;
-      }
-      .muted {
-        color: #6b7280;
-        font-size: 11px;
-      }
-      .pill-note {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 4px 8px;
-        border-radius: 999px;
-        background: #eff6ff;
-        color: #1d4ed8;
-        font-size: 10px;
-        margin-left: 4px;
-      }
-    </style>
-      <link rel="stylesheet" href="../assets/css/clean-styles.css" />
-</head>
+    <link rel="stylesheet" href="../assets/css/clean-styles.css" />
+  </head>
 
   <body>
     <div class="container">
@@ -287,31 +109,16 @@
 
           <hr />
 
-          <li class="welcome-admin-tile inline-clean-4" >
-            <div
-              
-             class="inline-clean-5">
+          <li class="welcome-admin-tile inline-clean-4">
+            <div class="inline-clean-5">
               <!-- Avatar tròn có chữ cái đầu -->
-              <div
-                id="sb-admin-avatar"
-                
-               class="inline-clean-6">
-                A
-              </div>
+              <div id="sb-admin-avatar" class="inline-clean-6">A</div>
 
               <!-- Tên + role -->
-              <div
-                
-               class="inline-clean-7">
-                <span
-                  id="sb-admin-username"
-                  
-                   class="inline-clean-8">admin</span
-                >
-                <span
-                  id="sb-admin-role"
-                  
-                   class="inline-clean-9">Quản trị viên</span
+              <div class="inline-clean-7">
+                <span id="sb-admin-username" class="inline-clean-8">admin</span>
+                <span id="sb-admin-role" class="inline-clean-9"
+                  >Quản trị viên</span
                 >
               </div>
             </div>
@@ -355,7 +162,7 @@
             id="searchBox"
             placeholder="Tìm theo tên, email, SĐT..."
           />
-          <select class="input inline-clean-36" id="filterStatus" >
+          <select class="input inline-clean-36" id="filterStatus">
             <option value="all">Tất cả trạng thái</option>
             <option value="active">Đang hoạt động</option>
             <option value="locked">Đã khóa</option>
@@ -371,7 +178,7 @@
               <td>Vai trò</td>
               <td>Trạng thái</td>
               <td>Tạo lúc</td>
-              <td  class="inline-clean-37">Thao tác</td>
+              <td class="inline-clean-37">Thao tác</td>
             </tr>
           </thead>
           <tbody id="tbodyUsers">
@@ -422,7 +229,7 @@
                 placeholder="Mật khẩu khởi tạo"
                 type="text"
               />
-              <div class="muted inline-clean-38" >
+              <div class="muted inline-clean-38">
                 Để trống nếu không muốn đổi mật khẩu khi sửa.
               </div>
             </div>
@@ -434,9 +241,7 @@
               </select>
             </div>
           </div>
-          <div
-            
-           class="inline-clean-39">
+          <div class="inline-clean-39">
             <button class="btn" id="btnCancel">Hủy</button>
             <button class="btn primary" id="btnSave">Lưu</button>
           </div>
@@ -619,13 +424,13 @@
                   phone: curr.phone || u.phone || "",
                   address: curr.address || u.address || "",
                 },
-                curr
-              )
+                curr,
+              ),
             );
           });
 
           return Array.from(map.values()).sort((a, b) =>
-            (b.createdAt || "").localeCompare(a.createdAt || "")
+            (b.createdAt || "").localeCompare(a.createdAt || ""),
           );
         }
 
@@ -645,7 +450,7 @@
           // sv_users_v1
           const sv = loadJSON(LS_USERS, []);
           const idx = sv.findIndex(
-            (u) => String(u.email || "").toLowerCase() === emailLC
+            (u) => String(u.email || "").toLowerCase() === emailLC,
           );
           const base = {
             name: name || emailLC,
@@ -654,8 +459,8 @@
               password && password.length
                 ? fnv1a(password)
                 : idx >= 0
-                ? sv[idx].passHash
-                : fnv1a("123456"),
+                  ? sv[idx].passHash
+                  : fnv1a("123456"),
             createdAt:
               (idx >= 0 && sv[idx].createdAt) || new Date().toISOString(),
             status: status || (idx >= 0 ? sv[idx].status : "active"),
@@ -676,7 +481,7 @@
           // bs_users
           const bs = loadJSON(BS_USERS, []);
           const bidx = bs.findIndex(
-            (u) => String(u.email || "").toLowerCase() === emailLC
+            (u) => String(u.email || "").toLowerCase() === emailLC,
           );
           const bBase = {
             id: bidx >= 0 ? bs[bidx].id : Date.now(),
@@ -705,7 +510,7 @@
 
           const sv = loadJSON(LS_USERS, []);
           const idx = sv.findIndex(
-            (u) => String(u.email || "").toLowerCase() === emailLC
+            (u) => String(u.email || "").toLowerCase() === emailLC,
           );
           if (idx >= 0) {
             sv[idx].status = newStatus;
@@ -714,7 +519,7 @@
 
           const bs = loadJSON(BS_USERS, []);
           const bidx = bs.findIndex(
-            (u) => String(u.email || "").toLowerCase() === emailLC
+            (u) => String(u.email || "").toLowerCase() === emailLC,
           );
           if (bidx >= 0) {
             bs[bidx].status = newStatus;
@@ -736,7 +541,7 @@
 
           const sv = loadJSON(LS_USERS, []);
           const idx = sv.findIndex(
-            (u) => String(u.email || "").toLowerCase() === emailLC
+            (u) => String(u.email || "").toLowerCase() === emailLC,
           );
           if (idx >= 0) {
             sv[idx].passHash = fnv1a(newPass);
@@ -745,7 +550,7 @@
 
           const bs = loadJSON(BS_USERS, []);
           const bidx = bs.findIndex(
-            (u) => String(u.email || "").toLowerCase() === emailLC
+            (u) => String(u.email || "").toLowerCase() === emailLC,
           );
           if (bidx >= 0) {
             bs[bidx].password = String(newPass);
@@ -769,7 +574,7 @@
                 ">": "&gt;",
                 '"': "&quot;",
                 "'": "&#39;",
-              }[m])
+              })[m],
           );
         }
         function formatDate(s) {
@@ -926,7 +731,7 @@
           lock(email) {
             if (
               !confirm(
-                "Khóa tài khoản này? Người dùng sẽ bị đăng xuất và không thể đăng nhập."
+                "Khóa tài khoản này? Người dùng sẽ bị đăng xuất và không thể đăng nhập.",
               )
             )
               return;
@@ -937,7 +742,7 @@
           unlock(email) {
             if (
               !confirm(
-                "Mở khóa tài khoản này? Cho phép người dùng đăng nhập lại."
+                "Mở khóa tài khoản này? Cho phép người dùng đăng nhập lại.",
               )
             )
               return;
@@ -960,7 +765,7 @@
         (function fillAdminName() {
           try {
             const u = JSON.parse(
-              sessionStorage.getItem("session.user") || "null"
+              sessionStorage.getItem("session.user") || "null",
             );
             if (!u) return;
             const el = document.getElementById("admin-username");

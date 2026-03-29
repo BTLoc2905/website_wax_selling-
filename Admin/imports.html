@@ -1,8 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./Admin-label.css" />
     <link
       rel="stylesheet"
       href="../fontawesome-free-6.7.2-web/css/all.min.css"
@@ -16,7 +17,7 @@
       (function () {
         try {
           const u = JSON.parse(
-            sessionStorage.getItem("session.user") || "null"
+            sessionStorage.getItem("session.user") || "null",
           );
           if (!u || u.role !== "admin") location.replace("./login.html");
         } catch {
@@ -29,153 +30,8 @@
 
     <!-- CSS chung Admin -->
     <link rel="stylesheet" href="./assets/css/style.css" />
-
-    <style>
-      .page {
-        padding: 14px 16px;
-      }
-      .page-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin: 0 0 12px;
-      }
-      .page-header h1 {
-        font-size: 30px;
-        margin: 0;
-        color: #000;
-      }
-      .actions {
-        display: flex;
-        gap: 8px;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        border: 1px solid #e5e7eb;
-        border-radius: 10px;
-        padding: 10px 12px;
-        background: #fff;
-        cursor: pointer;
-        font-weight: 700;
-      }
-      .btn.primary {
-        background: #1f235a;
-        color: #fff;
-        border-color: #1f235a;
-      }
-      .btn.sm {
-        padding: 6px 8px;
-        border-radius: 8px;
-      }
-      .input {
-        border: 1px solid #e5e7eb;
-        border-radius: 10px;
-        padding: 10px 12px;
-        min-width: 220px;
-        background: #fff;
-        color: #111;
-        outline: none;
-      }
-      .toolbar {
-        display: flex;
-        gap: 10px;
-        align-items: center;
-        margin: 12px 0;
-        flex-wrap: wrap;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        background: #fff;
-        border-radius: 14px;
-        overflow: hidden;
-      }
-      thead td {
-        background: #f8fafc;
-        font-weight: 800;
-        color: #111;
-        border-bottom: 1px solid #e5e7eb;
-      }
-      td {
-        padding: 12px;
-        border-bottom: 1px solid #f0f2f5;
-        vertical-align: middle;
-      }
-      tr:hover {
-        background: #fafafa;
-      }
-
-      /* Modal */
-      .modal {
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.35);
-        display: none;
-        z-index: 999;
-        align-items: center;
-        justify-content: center;
-      }
-      .modal.show {
-        display: flex;
-      }
-      .box {
-        background: #fff;
-        border-radius: 12px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-        width: min(96vw, 980px);
-        display: flex;
-        flex-direction: column;
-      }
-      .boxHeader,
-      .boxFoot {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 10px 12px;
-        border-bottom: 1px solid #e5e7eb;
-      }
-      .boxFoot {
-        border-top: 1px solid #e5e7eb;
-        border-bottom: 0;
-      }
-      .boxBody {
-        padding: 12px;
-      }
-      .grid {
-        display: grid;
-        gap: 12px;
-      }
-      .grid-2 {
-        grid-template-columns: 1fr 1fr;
-      }
-      .grid-3 {
-        grid-template-columns: 1fr 1fr 1fr;
-      }
-      .small {
-        font-size: 12px;
-        color: #6b7280;
-      }
-      .total {
-        text-align: right;
-        margin-top: 8px;
-      }
-      .table-wrap {
-        overflow: auto;
-      }
-      .nowrap {
-        white-space: nowrap;
-      }
-      .num {
-        text-align: right;
-      }
-      .muted {
-        color: #6b7280;
-      }
-    </style>
-      <link rel="stylesheet" href="../assets/css/clean-styles.css" />
-</head>
+    <link rel="stylesheet" href="../assets/css/clean-styles.css" />
+  </head>
 
   <body>
     <div class="container">
@@ -245,31 +101,16 @@
           </li>
 
           <hr />
-          <li class="welcome-admin-tile inline-clean-4" >
-            <div
-              
-             class="inline-clean-5">
+          <li class="welcome-admin-tile inline-clean-4">
+            <div class="inline-clean-5">
               <!-- Avatar tròn có chữ cái đầu -->
-              <div
-                id="sb-admin-avatar"
-                
-               class="inline-clean-6">
-                A
-              </div>
+              <div id="sb-admin-avatar" class="inline-clean-6">A</div>
 
               <!-- Tên + role -->
-              <div
-                
-               class="inline-clean-7">
-                <span
-                  id="sb-admin-username"
-                  
-                   class="inline-clean-8">admin</span
-                >
-                <span
-                  id="sb-admin-role"
-                  
-                   class="inline-clean-9">Quản trị viên</span
+              <div class="inline-clean-7">
+                <span id="sb-admin-username" class="inline-clean-8">admin</span>
+                <span id="sb-admin-role" class="inline-clean-9"
+                  >Quản trị viên</span
                 >
               </div>
             </div>
@@ -303,7 +144,7 @@
             class="input"
             placeholder="Tìm mã phiếu / NCC / sản phẩm..."
           />
-          <select id="f_status" class="input inline-clean-14" >
+          <select id="f_status" class="input inline-clean-14">
             <option value="">— Tất cả trạng thái —</option>
             <option value="draft">Draft</option>
             <option value="completed">Completed</option>
@@ -315,7 +156,7 @@
         </div>
 
         <div class="details">
-          <div class="recentOrders inline-clean-10" >
+          <div class="recentOrders inline-clean-10">
             <div class="cardHeader">
               <h2>Danh sách phiếu nhập</h2>
             </div>
@@ -424,7 +265,7 @@
     <div id="pn-modal" class="modal" aria-hidden="true">
       <div class="box">
         <div class="boxHeader">
-          <h3 id="pn-title"  class="inline-clean-12">Tạo phiếu nhập</h3>
+          <h3 id="pn-title" class="inline-clean-12">Tạo phiếu nhập</h3>
           <div>
             <button class="btn sm" id="btn-close" type="button">Đóng</button>
           </div>
@@ -441,14 +282,14 @@
               <input id="pn_supplier" class="input" placeholder="Tên NCC" />
             </div>
 
-            <div class="grid-2 inline-clean-15" >
+            <div class="grid-2 inline-clean-15">
               <div>
                 <label class="small">Ghi chú</label>
                 <input id="pn_note" class="input" placeholder="Ghi chú" />
               </div>
               <div>
                 <label class="small">Tìm sản phẩm (mã/tên)</label>
-                <div  class="inline-clean-16">
+                <div class="inline-clean-16">
                   <input
                     id="s_prod"
                     class="input"
@@ -466,15 +307,15 @@
             </div>
           </div>
 
-          <div class="table-wrap inline-clean-17" >
-            <table  id="tblLines" class="inline-clean-18">
+          <div class="table-wrap inline-clean-17">
+            <table id="tblLines" class="inline-clean-18">
               <thead>
                 <tr>
-                  <td  class="inline-clean-2">Sản phẩm</td>
-                  <td  class="inline-clean-19">Mã lô</td>
-                  <td class="num inline-clean-19" >Giá nhập</td>
-                  <td class="num inline-clean-19" >Số lượng</td>
-                  <td  class="inline-clean-20"></td>
+                  <td class="inline-clean-2">Sản phẩm</td>
+                  <td class="inline-clean-19">Mã lô</td>
+                  <td class="num inline-clean-19">Giá nhập</td>
+                  <td class="num inline-clean-19">Số lượng</td>
+                  <td class="inline-clean-20"></td>
                 </tr>
               </thead>
               <tbody></tbody>

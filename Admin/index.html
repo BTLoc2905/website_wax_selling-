@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+    <link rel="stylesheet" href="./Admin-label.css" />
     <!-- Font Awesome (đường dẫn TƯƠNG ĐỐI) -->
     <link
       rel="stylesheet"
@@ -15,7 +15,7 @@
       (function () {
         try {
           const u = JSON.parse(
-            sessionStorage.getItem("session.user") || "null"
+            sessionStorage.getItem("session.user") || "null",
           );
           if (!u || u.role !== "admin") location.replace("./login.html");
         } catch {
@@ -28,137 +28,8 @@
     <link rel="stylesheet" href="./assets/css/style.css" />
 
     <title>Bảng điều khiển dành cho quản trị viên</title>
-
-    <!-- Một chút CSS tinh chỉnh cho Dashboard -->
-    <style>
-      body {
-        background: #f3f4f6;
-      }
-      .main {
-        padding: 16px;
-      }
-      .dashboard-page {
-        padding: 8px 8px 24px;
-      }
-      .dashboard-header {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 16px;
-      }
-      .dashboard-header h1 {
-        margin: 0;
-        font-size: 24px;
-        color: #111827;
-      }
-      .dashboard-header .sub {
-        margin-top: 4px;
-        font-size: 13px;
-        color: #6b7280;
-      }
-      .dashboard-actions {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-      .dashboard-actions .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 8px 10px;
-        border-radius: 999px;
-        border: 1px solid #e5e7eb;
-        background: #ffffff;
-        font-size: 12px;
-        cursor: pointer;
-      }
-      .dashboard-actions .btn.primary {
-        background: #1f235a;
-        border-color: #1f235a;
-        color: #ffffff;
-      }
-      .dashboard-actions .btn i {
-        font-size: 13px;
-      }
-
-      /* Làm cardBox nhìn đều & thoáng hơn */
-      .cardBox {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 16px;
-        margin-bottom: 22px;
-      }
-      .card {
-        border-radius: 14px;
-        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-        border: 1px solid #e5e7eb;
-      }
-      .card .numbers {
-        font-size: 22px;
-      }
-      .card .cardName {
-        font-size: 13px;
-        color: #6b7280;
-      }
-      .card .iconBx {
-        font-size: 28px;
-        opacity: 0.85;
-      }
-
-      /* Bảng dưới: thêm nền nhẹ, bo góc */
-      .details {
-        display: grid;
-        grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.3fr);
-        gap: 18px;
-      }
-      @media (max-width: 960px) {
-        .details {
-          grid-template-columns: 1fr;
-        }
-      }
-      .recentOrders,
-      .recentCustomers {
-        background: #ffffff;
-        border-radius: 14px;
-        border: 1px solid #e5e7eb;
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
-        padding: 14px 14px 6px;
-      }
-      .recentOrders table,
-      .recentCustomers table {
-        margin-top: 8px;
-      }
-      .recentOrders .cardHeader,
-      .recentCustomers .cardHeader {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .recentOrders .cardHeader h2,
-      .recentCustomers .cardHeader h2 {
-        margin: 0;
-        font-size: 16px;
-        color: #111827;
-      }
-      .recentOrders .btn,
-      .recentCustomers .btn {
-        border-radius: 999px;
-        padding: 6px 12px;
-        font-size: 12px;
-      }
-
-      /* Chào mừng admin trong sidebar: thêm hover nhẹ */
-      .welcome-admin-tile > div {
-        transition: box-shadow 0.2s ease, transform 0.15s ease;
-      }
-      .welcome-admin-tile > div:hover {
-        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
-        transform: translateY(-1px);
-      }
-    </style>
-      <link rel="stylesheet" href="../assets/css/clean-styles.css" />
-</head>
+    <link rel="stylesheet" href="../assets/css/clean-styles.css" />
+  </head>
 
   <body>
     <div class="container">
@@ -245,31 +116,16 @@
           <hr />
 
           <!-- Chào mừng Admin -->
-          <li class="welcome-admin-tile inline-clean-4" >
-            <div
-              
-             class="inline-clean-5">
+          <li class="welcome-admin-tile inline-clean-4">
+            <div class="inline-clean-5">
               <!-- Avatar tròn có chữ cái đầu -->
-              <div
-                id="sb-admin-avatar"
-                
-               class="inline-clean-6">
-                A
-              </div>
+              <div id="sb-admin-avatar" class="inline-clean-6">A</div>
 
               <!-- Tên + role -->
-              <div
-                
-               class="inline-clean-7">
-                <span
-                  id="sb-admin-username"
-                  
-                   class="inline-clean-8">admin</span
-                >
-                <span
-                  id="sb-admin-role"
-                  
-                   class="inline-clean-9">Quản trị viên</span
+              <div class="inline-clean-7">
+                <span id="sb-admin-username" class="inline-clean-8">admin</span>
+                <span id="sb-admin-role" class="inline-clean-9"
+                  >Quản trị viên</span
                 >
               </div>
             </div>
@@ -302,7 +158,7 @@
             <button
               class="btn primary"
               type="button"
-              onclick="location.href='./orders.html';"
+              onclick="location.href = './orders.html'"
             >
               <i class="fa-solid fa-receipt"></i>
               <span>Xem đơn hàng</span>
@@ -310,7 +166,7 @@
             <button
               class="btn"
               type="button"
-              onclick="location.href='./products.html';"
+              onclick="location.href = './products.html'"
             >
               <i class="fa-solid fa-tags"></i>
               <span>Quản lý sản phẩm</span>
@@ -460,7 +316,7 @@
         </div>
 
         <!-- Khối demo khách hàng (ẩn) -->
-        <div id="customers-content"  class="inline-clean-3">
+        <div id="customers-content" class="inline-clean-3">
           <div class="details customer-list">
             <div class="recentOrders">
               <div class="cardHeader">
@@ -545,7 +401,7 @@
         // Điền tên admin
         try {
           const u = JSON.parse(
-            sessionStorage.getItem("session.user") || "null"
+            sessionStorage.getItem("session.user") || "null",
           );
           if (!u) return;
           const el = document.getElementById("admin-username");

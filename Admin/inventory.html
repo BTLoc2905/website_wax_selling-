@@ -1,8 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./Admin-label.css" />
     <title>Quản lý tồn kho & Báo cáo | Nobility 1800s Admin</title>
 
     <!-- GUARD -->
@@ -10,7 +11,7 @@
       (function () {
         try {
           const u = JSON.parse(
-            sessionStorage.getItem("session.user") || "null"
+            sessionStorage.getItem("session.user") || "null",
           );
           if (!u || u.role !== "admin") location.replace("./login.html");
         } catch {
@@ -29,140 +30,8 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
-
-    <style>
-      .page {
-        padding: 14px 16px;
-      }
-      .page-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin: 8px 0 16px;
-      }
-      .page-header h1 {
-        font-size: 30px;
-        margin: 0;
-        color: #000;
-      }
-      .toolbar {
-        display: grid;
-        grid-template-columns: repeat(12, 1fr);
-        gap: 10px;
-        align-items: end;
-        margin: 12px 0;
-      }
-      .box {
-        background: #fff;
-        border: 1px solid #e5e7eb;
-        border-radius: 14px;
-        padding: 12px;
-      }
-      .box h3 {
-        margin: 0 0 8px;
-        font-size: 16px;
-      }
-      .input,
-      select,
-      input[type="date"],
-      input[type="number"],
-      input[type="datetime-local"] {
-        border: 1px solid #e5e7eb;
-        border-radius: 10px;
-        padding: 10px 12px;
-        background: #fff;
-        width: 100%;
-        outline: none;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        border: 1px solid #e5e7eb;
-        border-radius: 10px;
-        padding: 10px 12px;
-        background: #fff;
-        font-weight: 700;
-        cursor: pointer;
-        font-size: 13px;
-      }
-      .btn.primary {
-        background: #111827;
-        color: #fff;
-        border-color: #111827;
-      }
-      .btn.ghost {
-        background: #fff;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        background: #fff;
-        border-radius: 14px;
-        overflow: hidden;
-      }
-      thead td {
-        background: #f8fafc;
-        font-weight: 800;
-        color: #111;
-        border-bottom: 1px solid #e5e7eb;
-      }
-      td {
-        padding: 10px;
-        border-bottom: 1px solid #f0f2f5;
-        vertical-align: middle;
-      }
-      tr:hover {
-        background: #fafafa;
-      }
-      .num {
-        text-align: right;
-        white-space: nowrap;
-      }
-      .status {
-        display: inline-block;
-        padding: 2px 8px;
-        border-radius: 999px;
-        border: 1px solid #e5e7eb;
-        font-size: 12px;
-      }
-      .status.low {
-        background: #fff7ed;
-        border-color: #fed7aa;
-        color: #9a3412;
-      }
-      .grid-2 {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-      }
-      .grid-3 {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 12px;
-      }
-      .label {
-        font-size: 12px;
-        color: #6b7280;
-        margin-bottom: 6px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.03em;
-      }
-      .muted {
-        color: #6b7280;
-        font-size: 12px;
-      }
-      .right {
-        margin-left: auto;
-        text-align: right;
-      }
-      .nowrap {
-        white-space: nowrap;
-      }
-    </style>
-      <link rel="stylesheet" href="../assets/css/clean-styles.css" />
-</head>
+    <link rel="stylesheet" href="../assets/css/clean-styles.css" />
+  </head>
 
   <body>
     <div class="container">
@@ -236,31 +105,16 @@
 
           <hr />
 
-          <li class="welcome-admin-tile inline-clean-4" >
-            <div
-              
-             class="inline-clean-5">
+          <li class="welcome-admin-tile inline-clean-4">
+            <div class="inline-clean-5">
               <!-- Avatar tròn có chữ cái đầu -->
-              <div
-                id="sb-admin-avatar"
-                
-               class="inline-clean-6">
-                A
-              </div>
+              <div id="sb-admin-avatar" class="inline-clean-6">A</div>
 
               <!-- Tên + role -->
-              <div
-                
-               class="inline-clean-7">
-                <span
-                  id="sb-admin-username"
-                  
-                   class="inline-clean-8">admin</span
-                >
-                <span
-                  id="sb-admin-role"
-                  
-                   class="inline-clean-9">Quản trị viên</span
+              <div class="inline-clean-7">
+                <span id="sb-admin-username" class="inline-clean-8">admin</span>
+                <span id="sb-admin-role" class="inline-clean-9"
+                  >Quản trị viên</span
                 >
               </div>
             </div>
@@ -286,24 +140,22 @@
         </div>
 
         <!-- Khối 1: Tra cứu tồn tại thời điểm -->
-        <div class="box inline-clean-21" >
+        <div class="box inline-clean-21">
           <h3>Tra cứu số lượng tồn tại một thời điểm</h3>
           <div class="toolbar">
-            <div  class="inline-clean-22">
+            <div class="inline-clean-22">
               <div class="label">Sản phẩm</div>
               <select id="f-product" class="input"></select>
             </div>
-            <div  class="inline-clean-23">
+            <div class="inline-clean-23">
               <div class="label">Loại</div>
               <select id="f-category" class="input"></select>
             </div>
-            <div  class="inline-clean-23">
+            <div class="inline-clean-23">
               <div class="label">Thời điểm</div>
               <input id="f-at" type="datetime-local" class="input" />
             </div>
-            <div
-              
-             class="inline-clean-24">
+            <div class="inline-clean-24">
               <button id="btn-check" class="btn primary">
                 <i class="fa-solid fa-magnifying-glass-chart"></i>
                 <span>Xem tồn</span>
@@ -318,24 +170,22 @@
         </div>
 
         <!-- Khối 2: Báo cáo nhập – xuất – tồn -->
-        <div class="box inline-clean-21" >
+        <div class="box inline-clean-21">
           <h3>Báo cáo nhập – xuất – tồn theo khoảng thời gian</h3>
           <div class="toolbar">
-            <div  class="inline-clean-23">
+            <div class="inline-clean-23">
               <div class="label">Từ ngày</div>
               <input id="r-from" type="date" class="input" />
             </div>
-            <div  class="inline-clean-23">
+            <div class="inline-clean-23">
               <div class="label">Đến ngày</div>
               <input id="r-to" type="date" class="input" />
             </div>
-            <div  class="inline-clean-23">
+            <div class="inline-clean-23">
               <div class="label">Loại</div>
               <select id="r-category" class="input"></select>
             </div>
-            <div
-              
-             class="inline-clean-25">
+            <div class="inline-clean-25">
               <button id="btn-run-report" class="btn primary">
                 <i class="fa-solid fa-chart-column"></i>
                 <span>Chạy báo cáo</span>
@@ -356,7 +206,7 @@
             </div>
           </div>
 
-          <div class="recentOrders inline-clean-26" >
+          <div class="recentOrders inline-clean-26">
             <table>
               <thead>
                 <tr>
@@ -372,12 +222,7 @@
               </thead>
               <tbody id="report-body">
                 <tr>
-                  <td
-                    colspan="8"
-                    
-                   class="inline-clean-27">
-                    Chưa có dữ liệu
-                  </td>
+                  <td colspan="8" class="inline-clean-27">Chưa có dữ liệu</td>
                 </tr>
               </tbody>
             </table>
@@ -387,7 +232,7 @@
         <!-- Khối 3: Cảnh báo sắp hết -->
         <div class="box">
           <h3>Cảnh báo sắp hết hàng</h3>
-          <div class="grid-3 inline-clean-28" >
+          <div class="grid-3 inline-clean-28">
             <div>
               <div class="label">Ngưỡng cảnh báo (≤)</div>
               <input
@@ -403,7 +248,7 @@
               <div class="label">Loại</div>
               <select id="low-category" class="input"></select>
             </div>
-            <div  class="inline-clean-29">
+            <div class="inline-clean-29">
               <button id="btn-check-low" class="btn primary">
                 <i class="fa-solid fa-triangle-exclamation"></i>
                 <span>Quét tồn hiện tại</span>
@@ -428,12 +273,7 @@
               </thead>
               <tbody id="low-body">
                 <tr>
-                  <td
-                    colspan="6"
-                    
-                   class="inline-clean-27">
-                    Chưa quét
-                  </td>
+                  <td colspan="6" class="inline-clean-27">Chưa quét</td>
                 </tr>
               </tbody>
             </table>
