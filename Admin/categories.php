@@ -1,9 +1,13 @@
+<<<<<<< HEAD:Admin/categories.php
 <?php
 require_once __DIR__ . '/../includes/common.php';
 require_admin();
 $admin = admin_user();
 ?>
 <!DOCTYPE html>
+=======
+<!doctype html>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/categories.html
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
@@ -17,6 +21,7 @@ $admin = admin_user();
     />
     <!-- Font Awesome -->
 
+<<<<<<< HEAD:Admin/categories.php
     <title>Quản lý danh mục | Nobility 1800s Admin</title>
     <link rel="stylesheet" href="<?php echo h(asset_versioned_url('./assets/css/style.css')); ?>" />
 
@@ -166,6 +171,28 @@ $admin = admin_user();
       <link rel="stylesheet" href="../assets/css/clean-styles.css" />
       <link rel="stylesheet" href="./assets/css/admin-unified-theme.css" />
 </head>
+=======
+    <!-- GUARD -->
+    <script>
+      (function () {
+        try {
+          const u = JSON.parse(
+            sessionStorage.getItem("session.user") || "null",
+          );
+          if (!u || u.role !== "admin") location.replace("./login.html");
+        } catch {
+          location.replace("./login.html");
+        }
+      })();
+    </script>
+
+    <title>Quản lý danh mục | Nobility 1800s Admin</title>
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="./Admin-label.css" />
+
+    <link rel="stylesheet" href="../assets/css/clean-styles.css" />
+  </head>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/categories.html
 
   <body>
     <div class="container">
@@ -237,19 +264,13 @@ $admin = admin_user();
 
           <hr />
 
-          <li class="welcome-admin-tile inline-clean-4" >
-            <div
-              
-             class="inline-clean-5">
+          <li class="welcome-admin-tile inline-clean-4">
+            <div class="inline-clean-5">
               <!-- Avatar tròn có chữ cái đầu -->
-              <div
-                id="sb-admin-avatar"
-                
-               class="inline-clean-6">
-                A
-              </div>
+              <div id="sb-admin-avatar" class="inline-clean-6">A</div>
 
               <!-- Tên + role -->
+<<<<<<< HEAD:Admin/categories.php
               <div
                 
                class="inline-clean-7">
@@ -262,6 +283,12 @@ $admin = admin_user();
                   id="sb-admin-role"
                   
                    class="inline-clean-9"><?php echo h((($admin['role'] ?? 'admin') === 'admin') ? 'Quản trị viên' : 'Khách hàng'); ?></span
+=======
+              <div class="inline-clean-7">
+                <span id="sb-admin-username" class="inline-clean-8">admin</span>
+                <span id="sb-admin-role" class="inline-clean-9"
+                  >Quản trị viên</span
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/categories.html
                 >
               </div>
             </div>
@@ -295,6 +322,7 @@ $admin = admin_user();
         </div>
 
         <div class="details">
+<<<<<<< HEAD:Admin/categories.php
           <!-- Categories Table Section - Full Width Scoped Fix -->
           <div class="categories-table-section">
             <div class="recentOrders inline-clean-10" >
@@ -322,6 +350,28 @@ $admin = admin_user();
                 </tbody>
               </table>
             </div>
+=======
+          <div class="recentOrders inline-clean-10">
+            <div class="cardHeader">
+              <h2>Danh sách danh mục</h2>
+              <span id="cat-count" class="badge">0 danh mục</span>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <td>Tên danh mục</td>
+                  <td>Mô tả</td>
+                  <td>Hành động</td>
+                </tr>
+              </thead>
+              <tbody id="cat-body">
+                <tr>
+                  <td colspan="3" class="inline-clean-11">Đang tải…</td>
+                </tr>
+              </tbody>
+            </table>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/categories.html
           </div>
         </div>
       </div>
@@ -330,7 +380,7 @@ $admin = admin_user();
       <div id="drawer-backdrop" class="drawer-backdrop"></div>
       <aside id="cat-drawer" class="drawer" aria-hidden="true">
         <div class="cardHeader">
-          <h2 id="form-title"  class="inline-clean-12">Thêm danh mục</h2>
+          <h2 id="form-title" class="inline-clean-12">Thêm danh mục</h2>
           <button type="button" class="close-x" id="btn-close-drawer">✕</button>
         </div>
         <div class="drawer-body form-col">

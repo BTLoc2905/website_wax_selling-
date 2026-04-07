@@ -1,13 +1,18 @@
+<<<<<<< HEAD:Admin/imports.php
 <?php
 require_once __DIR__ . '/../includes/common.php';
 require_admin();
 $admin = admin_user();
 ?>
 <!DOCTYPE html>
+=======
+<!doctype html>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/imports.html
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./Admin-label.css" />
     <link
       rel="stylesheet"
       href="../fontawesome-free-6.7.2-web/css/all.min.css"
@@ -16,6 +21,7 @@ $admin = admin_user();
       referrerpolicy="no-referrer"
     />
 
+<<<<<<< HEAD:Admin/imports.php
     <title>Phiếu nhập hàng | Nobility 1800s Admin</title>
 
     <!-- CSS chung Admin -->
@@ -254,6 +260,28 @@ $admin = admin_user();
       <link rel="stylesheet" href="../assets/css/clean-styles.css" />
       <link rel="stylesheet" href="./assets/css/admin-unified-theme.css" />
 </head>
+=======
+    <!-- GUARD: chỉ cho admin -->
+    <script>
+      (function () {
+        try {
+          const u = JSON.parse(
+            sessionStorage.getItem("session.user") || "null",
+          );
+          if (!u || u.role !== "admin") location.replace("./login.html");
+        } catch {
+          location.replace("./login.html");
+        }
+      })();
+    </script>
+
+    <title>Phiếu nhập hàng | Nobility 1800s Admin</title>
+
+    <!-- CSS chung Admin -->
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/clean-styles.css" />
+  </head>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/imports.html
 
   <body>
     <div class="container">
@@ -323,19 +351,13 @@ $admin = admin_user();
           </li>
 
           <hr />
-          <li class="welcome-admin-tile inline-clean-4" >
-            <div
-              
-             class="inline-clean-5">
+          <li class="welcome-admin-tile inline-clean-4">
+            <div class="inline-clean-5">
               <!-- Avatar tròn có chữ cái đầu -->
-              <div
-                id="sb-admin-avatar"
-                
-               class="inline-clean-6">
-                A
-              </div>
+              <div id="sb-admin-avatar" class="inline-clean-6">A</div>
 
               <!-- Tên + role -->
+<<<<<<< HEAD:Admin/imports.php
               <div
                 
                class="inline-clean-7">
@@ -348,6 +370,12 @@ $admin = admin_user();
                   id="sb-admin-role"
                   
                    class="inline-clean-9"><?php echo h((($admin['role'] ?? 'admin') === 'admin') ? 'Quản trị viên' : 'Khách hàng'); ?></span
+=======
+              <div class="inline-clean-7">
+                <span id="sb-admin-username" class="inline-clean-8">admin</span>
+                <span id="sb-admin-role" class="inline-clean-9"
+                  >Quản trị viên</span
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/imports.html
                 >
               </div>
             </div>
@@ -381,7 +409,7 @@ $admin = admin_user();
             class="input"
             placeholder="Tìm mã phiếu / NCC / sản phẩm..."
           />
-          <select id="f_status" class="input inline-clean-14" >
+          <select id="f_status" class="input inline-clean-14">
             <option value="">— Tất cả trạng thái —</option>
             <option value="draft">Chưa nhập</option>
             <option value="completed">Hoàn thành</option>
@@ -391,7 +419,7 @@ $admin = admin_user();
         </div>
 
         <div class="details">
-          <div class="recentOrders inline-clean-10" >
+          <div class="recentOrders inline-clean-10">
             <div class="cardHeader">
               <h2>Danh sách phiếu nhập</h2>
             </div>
@@ -420,7 +448,7 @@ $admin = admin_user();
     <div id="pn-modal" class="modal" aria-hidden="true">
       <div class="box">
         <div class="boxHeader">
-          <h3 id="pn-title"  class="inline-clean-12">Tạo phiếu nhập</h3>
+          <h3 id="pn-title" class="inline-clean-12">Tạo phiếu nhập</h3>
           <div>
             <button class="btn sm" id="btn-close" type="button">Đóng</button>
           </div>
@@ -433,14 +461,14 @@ $admin = admin_user();
               <input id="pn_date" type="date" class="input" min="" />
             </div>
 
-            <div class="grid-2 inline-clean-15" >
+            <div class="grid-2 inline-clean-15">
               <div>
                 <label class="small">Ghi chú</label>
                 <input id="pn_note" class="input" placeholder="Ghi chú" />
               </div>
               <div>
                 <label class="small">Tìm sản phẩm (mã/tên)</label>
-                <div  class="inline-clean-16">
+                <div class="inline-clean-16">
                   <input
                     id="s_prod"
                     class="input"
@@ -460,14 +488,22 @@ $admin = admin_user();
             </div>
           </div>
 
-          <div class="table-wrap inline-clean-17" >
-            <table  id="tblLines" class="inline-clean-18">
+          <div class="table-wrap inline-clean-17">
+            <table id="tblLines" class="inline-clean-18">
               <thead>
                 <tr>
+<<<<<<< HEAD:Admin/imports.php
                   <td  class="inline-clean-2">Sản phẩm</td>
                   <td class="num inline-clean-19" >Giá nhập</td>
                   <td class="num inline-clean-19" >Số lượng</td>
                   <td  class="inline-clean-20"></td>
+=======
+                  <td class="inline-clean-2">Sản phẩm</td>
+                  <td class="inline-clean-19">Mã lô</td>
+                  <td class="num inline-clean-19">Giá nhập</td>
+                  <td class="num inline-clean-19">Số lượng</td>
+                  <td class="inline-clean-20"></td>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/imports.html
                 </tr>
               </thead>
               <tbody></tbody>

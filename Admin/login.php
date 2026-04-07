@@ -1,3 +1,4 @@
+<<<<<<< HEAD:Admin/login.php
 <?php
 require_once __DIR__ . '/../includes/common.php';
 
@@ -38,116 +39,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!DOCTYPE html>
+=======
+<!doctype html>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/login.html
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="./Admin-label.css" />
     <title>Đăng nhập quản trị</title>
-    <style>
-      :root {
-        --bg: #0f172a;
-        --card: #111827;
-        --text: #e5e7eb;
-        --err: #ef4444;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        min-height: 100dvh;
-        display: grid;
-        place-items: center;
-        background: radial-gradient(
-          60% 60% at 50% 40%,
-          #1f2937 0%,
-          var(--bg) 60%
-        );
-        font: 14px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-        color: var(--text);
-      }
-      .card {
-        width: min(420px, 92vw);
-        background: linear-gradient(#0007, #0003), var(--card);
-        border: 1px solid #1f2937;
-        border-radius: 20px;
-        padding: 28px;
-        box-shadow: 0 10px 30px #0007;
-        backdrop-filter: saturate(130%) blur(6px);
-      }
-      h1 {
-        margin: 0 0 4px;
-        font-size: 24px;
-      }
-      p.sub {
-        margin: 0 0 18px;
-        color: #9ca3af;
-      }
-      label {
-        display: block;
-        margin: 14px 0 6px;
-        color: #cbd5e1;
-        font-weight: 600;
-      }
-      input {
-        width: 100%;
-        padding: 12px 14px;
-        border-radius: 12px;
-        border: 1px solid #27344a;
-        background: #0b1220;
-        color: #f8fafc;
-        outline: none;
-      }
-      input:focus {
-        border-color: #334155;
-        box-shadow: 0 0 0 3px #22c55e33;
-      }
-      .row {
-        display: flex;
-        gap: 12px;
-        align-items: center;
-        justify-content: space-between;
-        margin-top: 14px;
-      }
-      .btn {
-        appearance: none;
-        border: 0;
-        border-radius: 12px;
-        padding: 12px 16px;
-        font-weight: 700;
-        cursor: pointer;
-        background: linear-gradient(180deg, #22c55e, #16a34a);
-        color: #06250f;
-        width: 100%;
-      }
-      .btn:hover {
-        filter: brightness(1.02);
-      }
-      .err {
-        color: var(--err);
-        font-weight: 600;
-        min-height: 1.25em;
-        margin-top: 8px;
-      }
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 8px;
-      }
-      .brand span {
-        width: 36px;
-        height: 36px;
-        border-radius: 10px;
-        display: inline-grid;
-        place-items: center;
-        font-weight: 900;
-        background: #0ea5e9;
-        color: #001018;
-      }
-    </style>
   </head>
-  <body>
+  <body class="login-page">
     <main class="card">
       <div class="brand">
         <span>AD</span>
@@ -170,6 +72,67 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="err"><?php echo h($error); ?></div>
       </form>
     </main>
+<<<<<<< HEAD:Admin/login.php
+=======
+
+    <script>
+      // Tài khoản quản trị cố định
+      const ADMIN_USER = {
+        username: "quanly1",
+        password: "1234abcd",
+        role: "admin",
+      };
+
+      // Nếu đã đăng nhập admin thì vào thẳng dashboard
+      (function () {
+        try {
+          const u = JSON.parse(
+            sessionStorage.getItem("session.user") || "null",
+          );
+          if (u && u.role === "admin") location.replace("./index.html");
+        } catch {}
+      })();
+
+      const form = document.getElementById("adminLoginForm");
+      const errEl = document.getElementById("err");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        errEl.textContent = "";
+
+        const username = (
+          document.getElementById("username").value || ""
+        ).trim();
+        const password = document.getElementById("password").value || "";
+
+        if (
+          username !== ADMIN_USER.username ||
+          password !== ADMIN_USER.password
+        ) {
+          errEl.textContent = "Sai tài khoản hoặc mật khẩu quản trị.";
+          return;
+        }
+
+        // Clear session cũ (nếu có)
+        try {
+          sessionStorage.removeItem("session.user");
+        } catch {}
+
+        // Lưu phiên admin
+        sessionStorage.setItem(
+          "session.user",
+          JSON.stringify({
+            username: ADMIN_USER.username,
+            role: ADMIN_USER.role,
+            loginAt: new Date().toISOString(),
+          }),
+        );
+
+        // Vào dashboard
+        location.href = "./index.html";
+      });
+    </script>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/login.html
   </body>
 </html>
 

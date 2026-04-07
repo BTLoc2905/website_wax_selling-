@@ -1,19 +1,41 @@
+<<<<<<< HEAD:Admin/pricing.php
 <?php
 require_once __DIR__ . '/../includes/common.php';
 require_admin();
 $admin = admin_user();
 ?>
 <!DOCTYPE html>
+=======
+<!doctype html>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/pricing.html
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./Admin-label.css" />
     <!-- Font Awesome local -->
     <link
       rel="stylesheet"
       href="../fontawesome-free-6.7.2-web/css/all.min.css"
     />
 
+<<<<<<< HEAD:Admin/pricing.php
+=======
+    <!-- GUARD -->
+    <script>
+      (function () {
+        try {
+          const u = JSON.parse(
+            sessionStorage.getItem("session.user") || "null",
+          );
+          if (!u || u.role !== "admin") location.replace("./login.html");
+        } catch {
+          location.replace("./login.html");
+        }
+      })();
+    </script>
+
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/pricing.html
     <title>Quản lý giá bán | Nobility 1800s Admin</title>
 
     <!-- CSS admin chung -->
@@ -26,6 +48,7 @@ $admin = admin_user();
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
+<<<<<<< HEAD:Admin/pricing.php
 
     <style>
       .page {
@@ -135,6 +158,10 @@ $admin = admin_user();
       <link rel="stylesheet" href="../assets/css/clean-styles.css" />
       <link rel="stylesheet" href="./assets/css/admin-unified-theme.css" />
 </head>
+=======
+    <link rel="stylesheet" href="../assets/css/clean-styles.css" />
+  </head>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/pricing.html
 
   <body>
     <div class="container">
@@ -206,19 +233,13 @@ $admin = admin_user();
 
           <hr />
 
-          <li class="welcome-admin-tile inline-clean-4" >
-            <div
-              
-             class="inline-clean-5">
+          <li class="welcome-admin-tile inline-clean-4">
+            <div class="inline-clean-5">
               <!-- Avatar tròn có chữ cái đầu -->
-              <div
-                id="sb-admin-avatar"
-                
-               class="inline-clean-6">
-                A
-              </div>
+              <div id="sb-admin-avatar" class="inline-clean-6">A</div>
 
               <!-- Tên + role -->
+<<<<<<< HEAD:Admin/pricing.php
               <div
                 
                class="inline-clean-7">
@@ -231,6 +252,12 @@ $admin = admin_user();
                   id="sb-admin-role"
                   
                    class="inline-clean-9"><?php echo h((($admin['role'] ?? 'admin') === 'admin') ? 'Quản trị viên' : 'Khách hàng'); ?></span
+=======
+              <div class="inline-clean-7">
+                <span id="sb-admin-username" class="inline-clean-8">admin</span>
+                <span id="sb-admin-role" class="inline-clean-9"
+                  >Quản trị viên</span
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/pricing.html
                 >
               </div>
             </div>
@@ -267,12 +294,17 @@ $admin = admin_user();
             type="text"
             placeholder="Tìm theo mã / tên sản phẩm..."
           />
+<<<<<<< HEAD:Admin/pricing.php
           <select id="filter-cat" class="input pricing-filter-cat" >
+=======
+          <select id="filter-cat" class="input inline-clean-30">
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/pricing.html
             <option value="">— Tất cả loại —</option>
           </select>
         </div>
 
         <div class="details">
+<<<<<<< HEAD:Admin/pricing.php
           <!-- Pricing Table Section - Full Width Scoped -->
           <div class="pricing-table-section">
             <div class="recentOrders inline-clean-10" >
@@ -303,6 +335,30 @@ $admin = admin_user();
                 </tbody>
               </table>
             </div>
+=======
+          <div class="recentOrders inline-clean-10">
+            <div class="cardHeader"><h2>Bảng giá sản phẩm</h2></div>
+            <table>
+              <thead>
+                <tr>
+                  <td>#</td>
+                  <td>Mã</td>
+                  <td>Tên</td>
+                  <td>Loại</td>
+                  <td>Giá vốn</td>
+                  <td>% Lợi nhuận</td>
+                  <td>Giá bán</td>
+                  <td>Trạng thái</td>
+                  <td>Hành động</td>
+                </tr>
+              </thead>
+              <tbody id="pricing-body">
+                <tr>
+                  <td colspan="9" class="inline-clean-11">Đang tải…</td>
+                </tr>
+              </tbody>
+            </table>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/pricing.html
           </div>
         </div>
       </div>

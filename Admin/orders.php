@@ -1,15 +1,37 @@
+<<<<<<< HEAD:Admin/orders.php
 <?php
 require_once __DIR__ . '/../includes/common.php';
 require_admin();
 $admin = admin_user();
 ?>
 <!DOCTYPE html>
+=======
+<!doctype html>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/orders.html
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./Admin-label.css" />
     <title>Quản lý đơn hàng | Nobility 1800s Admin</title>
 
+<<<<<<< HEAD:Admin/orders.php
+=======
+    <!-- GUARD: chưa đăng nhập admin -> quay về ./login.html -->
+    <script>
+      (function () {
+        try {
+          const u = JSON.parse(
+            sessionStorage.getItem("session.user") || "null",
+          );
+          if (!u || u.role !== "admin") location.replace("./login.html");
+        } catch {
+          location.replace("./login.html");
+        }
+      })();
+    </script>
+
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/orders.html
     <!-- CSS admin chung -->
     <link rel="stylesheet" href="<?php echo h(asset_versioned_url('./assets/css/style.css')); ?>" />
 
@@ -20,6 +42,7 @@ $admin = admin_user();
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
+<<<<<<< HEAD:Admin/orders.php
 
     <style>
       .page {
@@ -229,6 +252,10 @@ $admin = admin_user();
       <link rel="stylesheet" href="../assets/css/clean-styles.css" />
       <link rel="stylesheet" href="./assets/css/admin-unified-theme.css" />
 </head>
+=======
+    <link rel="stylesheet" href="../assets/css/clean-styles.css" />
+  </head>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/orders.html
 
   <body>
     <div class="container">
@@ -299,19 +326,13 @@ $admin = admin_user();
 
           <hr />
 
-          <li class="welcome-admin-tile inline-clean-4" >
-            <div
-              
-             class="inline-clean-5">
+          <li class="welcome-admin-tile inline-clean-4">
+            <div class="inline-clean-5">
               <!-- Avatar tròn có chữ cái đầu -->
-              <div
-                id="sb-admin-avatar"
-                
-               class="inline-clean-6">
-                A
-              </div>
+              <div id="sb-admin-avatar" class="inline-clean-6">A</div>
 
               <!-- Tên + role -->
+<<<<<<< HEAD:Admin/orders.php
               <div
                 
                class="inline-clean-7">
@@ -324,6 +345,12 @@ $admin = admin_user();
                   id="sb-admin-role"
                   
                    class="inline-clean-9"><?php echo h((($admin['role'] ?? 'admin') === 'admin') ? 'Quản trị viên' : 'Khách hàng'); ?></span
+=======
+              <div class="inline-clean-7">
+                <span id="sb-admin-username" class="inline-clean-8">admin</span>
+                <span id="sb-admin-role" class="inline-clean-9"
+                  >Quản trị viên</span
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/orders.html
                 >
               </div>
             </div>
@@ -357,14 +384,14 @@ $admin = admin_user();
           />
           <input id="from" class="input" type="date" />
           <input id="to" class="input" type="date" />
-          <select id="status" class="input inline-clean-14" >
+          <select id="status" class="input inline-clean-14">
             <option value="">— Tất cả trạng thái —</option>
             <option value="new">Chưa xử lý</option>
             <option value="confirmed">Đã xác nhận</option>
             <option value="delivered">Đã giao thành công</option>
             <option value="canceled">Đã huỷ</option>
           </select>
-          <select id="sortWard" class="input inline-clean-30" >
+          <select id="sortWard" class="input inline-clean-30">
             <option value="">— Sắp xếp theo phường/xã —</option>
             <option value="asc">Phường/Xã (A → Z)</option>
             <option value="desc">Phường/Xã (Z → A)</option>
@@ -376,7 +403,7 @@ $admin = admin_user();
         </div>
 
         <div class="details">
-          <div class="recentOrders inline-clean-10" >
+          <div class="recentOrders inline-clean-10">
             <div class="cardHeader">
               <h2>Danh sách đơn hàng</h2>
             </div>
@@ -387,8 +414,8 @@ $admin = admin_user();
                   <td>Ngày</td>
                   <td>Khách hàng</td>
                   <td>Địa chỉ</td>
-                  <td  class="inline-clean-31">SL</td>
-                  <td  class="inline-clean-31">Tổng tiền</td>
+                  <td class="inline-clean-31">SL</td>
+                  <td class="inline-clean-31">Tổng tiền</td>
                   <td>Trạng thái</td>
                   <td>Hành động</td>
                 </tr>
@@ -405,8 +432,8 @@ $admin = admin_user();
                     12 Lê Lợi,<br />
                     Phường Bến Nghé, Quận 1, TP. HCM
                   </td>
-                  <td  class="inline-clean-31">3</td>
-                  <td  class="inline-clean-31">430.000</td>
+                  <td class="inline-clean-31">3</td>
+                  <td class="inline-clean-31">430.000</td>
                   <td>
                     <span class="status-chip st-new">Chưa xử lý</span>
                   </td>
@@ -420,8 +447,8 @@ $admin = admin_user();
                     45 Nguyễn Huệ,<br />
                     Phường Bến Nghé, Quận 1, TP. HCM
                   </td>
-                  <td  class="inline-clean-31">2</td>
-                  <td  class="inline-clean-31">440.000</td>
+                  <td class="inline-clean-31">2</td>
+                  <td class="inline-clean-31">440.000</td>
                   <td>
                     <span class="status-chip st-new">Chưa xử lý</span>
                   </td>
@@ -435,8 +462,8 @@ $admin = admin_user();
                     23 Cách Mạng Tháng 8,<br />
                     Phường 11, Quận 3, TP. HCM
                   </td>
-                  <td  class="inline-clean-31">1</td>
-                  <td  class="inline-clean-31">250.000</td>
+                  <td class="inline-clean-31">1</td>
+                  <td class="inline-clean-31">250.000</td>
                   <td>
                     <span class="status-chip st-confirmed">Đã xác nhận</span>
                   </td>
@@ -450,8 +477,8 @@ $admin = admin_user();
                     89 Trường Chinh,<br />
                     Phường Tây Thạnh, Tân Phú, TP. HCM
                   </td>
-                  <td  class="inline-clean-31">2</td>
-                  <td  class="inline-clean-31">360.000</td>
+                  <td class="inline-clean-31">2</td>
+                  <td class="inline-clean-31">360.000</td>
                   <td>
                     <span class="status-chip st-delivered">Đã giao thành công</span>
                   </td>
@@ -465,8 +492,8 @@ $admin = admin_user();
                     56 Phan Đăng Lưu,<br />
                     Phường 5, Phú Nhuận, TP. HCM
                   </td>
-                  <td  class="inline-clean-31">1</td>
-                  <td  class="inline-clean-31">270.000</td>
+                  <td class="inline-clean-31">1</td>
+                  <td class="inline-clean-31">270.000</td>
                   <td>
                     <span class="status-chip st-canceled">Đã huỷ</span>
                   </td>
@@ -483,8 +510,27 @@ $admin = admin_user();
     <div id="od-modal" class="modal" aria-hidden="true">
       <div class="panel">
         <div class="hd">
+<<<<<<< HEAD:Admin/orders.php
           <h3 id="od-title"  class="inline-clean-12">Chi tiết đơn</h3>
           <button type="button" id="btnClose" class="btn" style="background: #f0f2f5; border-color: #e5e7eb; color: #666;">✕</button>
+=======
+          <h3 id="od-title" class="inline-clean-12">Chi tiết đơn</h3>
+          <div class="inline-clean-32">
+            <select id="od-status" class="input">
+              <option value="new">Chưa xử lý</option>
+              <option value="confirmed">Đã xác nhận</option>
+              <option value="delivered">Đã giao</option>
+              <option value="canceled">Đã huỷ</option>
+            </select>
+            <button class="btn primary" id="btnUpdateStatus">
+              <i class="fa-solid fa-floppy-disk"></i>
+              <span>Cập nhật</span>
+            </button>
+            <button class="btn" id="btnClose">
+              <span>Đóng</span>
+            </button>
+          </div>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/orders.html
         </div>
         <div class="bd">
           <div class="grid">
@@ -522,26 +568,22 @@ $admin = admin_user();
             </div>
           </div>
           <div class="line"></div>
-          <h4  class="inline-clean-33">Sản phẩm</h4>
-          <table  class="inline-clean-18">
+          <h4 class="inline-clean-33">Sản phẩm</h4>
+          <table class="inline-clean-18">
             <thead>
               <tr>
-                <td  class="inline-clean-19">Mã SP</td>
-                <td  class="inline-clean-34">Tên SP</td>
-                <td  class="inline-clean-31">Giá</td>
-                <td  class="inline-clean-31">SL</td>
-                <td  class="inline-clean-31">Thành tiền</td>
+                <td class="inline-clean-19">Mã SP</td>
+                <td class="inline-clean-34">Tên SP</td>
+                <td class="inline-clean-31">Giá</td>
+                <td class="inline-clean-31">SL</td>
+                <td class="inline-clean-31">Thành tiền</td>
               </tr>
             </thead>
             <tbody id="vItems"></tbody>
             <tfoot>
               <tr>
-                <td colspan="4"  class="inline-clean-35">
-                  Tổng cộng
-                </td>
-                <td id="vTotal"  class="inline-clean-35">
-                  0
-                </td>
+                <td colspan="4" class="inline-clean-35">Tổng cộng</td>
+                <td id="vTotal" class="inline-clean-35">0</td>
               </tr>
             </tfoot>
           </table>

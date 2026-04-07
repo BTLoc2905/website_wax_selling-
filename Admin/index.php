@@ -1,24 +1,46 @@
+<<<<<<< HEAD:Admin/index.php
 <?php
 require_once __DIR__ . '/../includes/common.php';
 require_admin();
 $admin = admin_user();
 ?>
 <!DOCTYPE html>
+=======
+<!doctype html>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/index.html
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+    <link rel="stylesheet" href="./Admin-label.css" />
     <!-- Font Awesome (đường dẫn TƯƠNG ĐỐI) -->
     <link
       rel="stylesheet"
       href="../fontawesome-free-6.7.2-web/css/all.min.css"
     />
 
+<<<<<<< HEAD:Admin/index.php
+=======
+    <!-- GUARD: chưa đăng nhập admin -> quay về ./login.html -->
+    <script>
+      (function () {
+        try {
+          const u = JSON.parse(
+            sessionStorage.getItem("session.user") || "null",
+          );
+          if (!u || u.role !== "admin") location.replace("./login.html");
+        } catch {
+          location.replace("./login.html");
+        }
+      })();
+    </script>
+
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/index.html
     <!-- CSS admin chung (TƯƠNG ĐỐI) -->
     <link rel="stylesheet" href="<?php echo h(asset_versioned_url('./assets/css/style.css')); ?>" />
 
     <title>Bảng điều khiển dành cho quản trị viên</title>
+<<<<<<< HEAD:Admin/index.php
 
     <!-- Một chút CSS tinh chỉnh cho Dashboard -->
     <style>
@@ -250,6 +272,10 @@ $admin = admin_user();
       <link rel="stylesheet" href="../assets/css/clean-styles.css" />
       <link rel="stylesheet" href="./assets/css/admin-unified-theme.css" />
 </head>
+=======
+    <link rel="stylesheet" href="../assets/css/clean-styles.css" />
+  </head>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/index.html
 
   <body>
     <div class="container">
@@ -336,19 +362,13 @@ $admin = admin_user();
           <hr />
 
           <!-- Chào mừng Admin -->
-          <li class="welcome-admin-tile inline-clean-4" >
-            <div
-              
-             class="inline-clean-5">
+          <li class="welcome-admin-tile inline-clean-4">
+            <div class="inline-clean-5">
               <!-- Avatar tròn có chữ cái đầu -->
-              <div
-                id="sb-admin-avatar"
-                
-               class="inline-clean-6">
-                A
-              </div>
+              <div id="sb-admin-avatar" class="inline-clean-6">A</div>
 
               <!-- Tên + role -->
+<<<<<<< HEAD:Admin/index.php
               <div
                 
                class="inline-clean-7">
@@ -358,6 +378,13 @@ $admin = admin_user();
                 <span
                   id="sb-admin-role"
                   class="inline-clean-9"><?php echo h((($admin['role'] ?? 'admin') === 'admin') ? 'Quản trị viên' : 'Khách hàng'); ?></span>
+=======
+              <div class="inline-clean-7">
+                <span id="sb-admin-username" class="inline-clean-8">admin</span>
+                <span id="sb-admin-role" class="inline-clean-9"
+                  >Quản trị viên</span
+                >
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/index.html
               </div>
             </div>
           </li>
@@ -389,7 +416,11 @@ $admin = admin_user();
             <button
               class="btn primary"
               type="button"
+<<<<<<< HEAD:Admin/index.php
               onclick="location.href='./orders.php';"
+=======
+              onclick="location.href = './orders.html'"
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/index.html
             >
               <i class="fa-solid fa-receipt"></i>
               <span>Xem đơn hàng</span>
@@ -397,7 +428,11 @@ $admin = admin_user();
             <button
               class="btn"
               type="button"
+<<<<<<< HEAD:Admin/index.php
               onclick="location.href='./products.php';"
+=======
+              onclick="location.href = './products.html'"
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/index.html
             >
               <i class="fa-solid fa-tags"></i>
               <span>Quản lý sản phẩm</span>
@@ -547,7 +582,7 @@ $admin = admin_user();
         </div>
 
         <!-- Khối demo khách hàng (ẩn) -->
-        <div id="customers-content"  class="inline-clean-3">
+        <div id="customers-content" class="inline-clean-3">
           <div class="details customer-list">
             <div class="recentOrders">
               <div class="cardHeader">
@@ -626,6 +661,22 @@ $admin = admin_user();
             location.href = "./logout.php";
           });
         }
+<<<<<<< HEAD:Admin/index.php
+=======
+
+        // Điền tên admin
+        try {
+          const u = JSON.parse(
+            sessionStorage.getItem("session.user") || "null",
+          );
+          if (!u) return;
+          const el = document.getElementById("admin-username");
+          if (!el) return;
+          el.textContent =
+            "Chào mừng, " +
+            (u.fullname || u.name || u.username || u.email || "Admin");
+        } catch {}
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/index.html
       })();
     </script>
   </body>

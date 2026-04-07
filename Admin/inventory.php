@@ -1,3 +1,4 @@
+<<<<<<< HEAD:Admin/inventory.php
 <?php
 require_once __DIR__ . '/../includes/common.php';
 require_admin();
@@ -76,12 +77,33 @@ try {
 }
 ?>
 <!DOCTYPE html>
+=======
+<!doctype html>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/inventory.html
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./Admin-label.css" />
     <title>Quản lý tồn kho & Báo cáo | Nobility 1800s Admin</title>
 
+<<<<<<< HEAD:Admin/inventory.php
+=======
+    <!-- GUARD -->
+    <script>
+      (function () {
+        try {
+          const u = JSON.parse(
+            sessionStorage.getItem("session.user") || "null",
+          );
+          if (!u || u.role !== "admin") location.replace("./login.html");
+        } catch {
+          location.replace("./login.html");
+        }
+      })();
+    </script>
+
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/inventory.html
     <!-- CSS admin chung -->
     <link rel="stylesheet" href="<?php echo h(asset_versioned_url('./assets/css/style.css')); ?>" />
 
@@ -92,6 +114,7 @@ try {
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
+<<<<<<< HEAD:Admin/inventory.php
 
     <style>
       .page {
@@ -278,6 +301,10 @@ try {
       <link rel="stylesheet" href="../assets/css/clean-styles.css" />
       <link rel="stylesheet" href="./assets/css/admin-unified-theme.css" />
 </head>
+=======
+    <link rel="stylesheet" href="../assets/css/clean-styles.css" />
+  </head>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/inventory.html
 
   <body>
     <div class="container">
@@ -351,19 +378,13 @@ try {
 
           <hr />
 
-          <li class="welcome-admin-tile inline-clean-4" >
-            <div
-              
-             class="inline-clean-5">
+          <li class="welcome-admin-tile inline-clean-4">
+            <div class="inline-clean-5">
               <!-- Avatar tròn có chữ cái đầu -->
-              <div
-                id="sb-admin-avatar"
-                
-               class="inline-clean-6">
-                A
-              </div>
+              <div id="sb-admin-avatar" class="inline-clean-6">A</div>
 
               <!-- Tên + role -->
+<<<<<<< HEAD:Admin/inventory.php
               <div
                 
                class="inline-clean-7">
@@ -376,6 +397,12 @@ try {
                   id="sb-admin-role"
                   
                    class="inline-clean-9"><?php echo h((($admin['role'] ?? 'admin') === 'admin') ? 'Quản trị viên' : 'Khách hàng'); ?></span
+=======
+              <div class="inline-clean-7">
+                <span id="sb-admin-username" class="inline-clean-8">admin</span>
+                <span id="sb-admin-role" class="inline-clean-9"
+                  >Quản trị viên</span
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/inventory.html
                 >
               </div>
             </div>
@@ -401,24 +428,22 @@ try {
         </div>
 
         <!-- Khối 1: Tra cứu tồn tại thời điểm -->
-        <div class="box inline-clean-21" >
+        <div class="box inline-clean-21">
           <h3>Tra cứu số lượng tồn tại một thời điểm</h3>
           <div class="toolbar">
-            <div  class="inline-clean-22">
+            <div class="inline-clean-22">
               <div class="label">Sản phẩm</div>
               <select id="f-product" class="input"></select>
             </div>
-            <div  class="inline-clean-23">
+            <div class="inline-clean-23">
               <div class="label">Loại</div>
               <select id="f-category" class="input"></select>
             </div>
-            <div  class="inline-clean-23">
+            <div class="inline-clean-23">
               <div class="label">Thời điểm</div>
               <input id="f-at" type="datetime-local" class="input" />
             </div>
-            <div
-              
-             class="inline-clean-24">
+            <div class="inline-clean-24">
               <button id="btn-check" class="btn primary">
                 <i class="fa-solid fa-magnifying-glass-chart"></i>
                 <span>Xem tồn</span>
@@ -433,27 +458,34 @@ try {
         </div>
 
         <!-- Khối 2: Báo cáo nhập – xuất – tồn -->
-        <div class="box inline-clean-21" >
+        <div class="box inline-clean-21">
           <h3>Báo cáo nhập – xuất – tồn theo khoảng thời gian</h3>
           <div class="toolbar">
-            <div  class="inline-clean-23">
+            <div class="inline-clean-23">
               <div class="label">Từ ngày</div>
               <input id="r-from" type="date" class="input" />
             </div>
-            <div  class="inline-clean-23">
+            <div class="inline-clean-23">
               <div class="label">Đến ngày</div>
               <input id="r-to" type="date" class="input" />
             </div>
-            <div  class="inline-clean-23">
+            <div class="inline-clean-23">
               <div class="label">Loại</div>
               <select id="r-category" class="input"></select>
             </div>
+<<<<<<< HEAD:Admin/inventory.php
             <div
               
              class="inline-clean-25">
               <button id="btn-filter-report" class="btn primary">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <span>Tìm kiếm</span>
+=======
+            <div class="inline-clean-25">
+              <button id="btn-run-report" class="btn primary">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Chạy báo cáo</span>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/inventory.html
               </button>
               <button id="btn-reset-report" class="btn ghost">
                 <i class="fa-solid fa-rotate-left"></i>
@@ -464,8 +496,13 @@ try {
 
 
 
+<<<<<<< HEAD:Admin/inventory.php
           <div class="recentOrders inline-clean-26" >
             <table class="inventory-table inventory-table--report">
+=======
+          <div class="recentOrders inline-clean-26">
+            <table>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/inventory.html
               <thead>
                 <tr>
                   <td>#</td>
@@ -479,12 +516,16 @@ try {
               </thead>
               <tbody id="report-body">
                 <tr>
+<<<<<<< HEAD:Admin/inventory.php
                   <td
                     colspan="7"
                     
                    class="inline-clean-27">
                     Chưa có dữ liệu
                   </td>
+=======
+                  <td colspan="8" class="inline-clean-27">Chưa có dữ liệu</td>
+>>>>>>> dbb071525e94e67b5fbab9cf43bafdca62f5095a:Admin/inventory.html
                 </tr>
               </tbody>
             </table>
@@ -494,7 +535,7 @@ try {
         <!-- Khối 3: Cảnh báo sắp hết -->
         <div class="box">
           <h3>Cảnh báo sắp hết hàng</h3>
-          <div class="grid-3 inline-clean-28" >
+          <div class="grid-3 inline-clean-28">
             <div>
               <div class="label">Ngưỡng cảnh báo (≤)</div>
               <input
@@ -510,7 +551,7 @@ try {
               <div class="label">Loại</div>
               <select id="low-category" class="input"></select>
             </div>
-            <div  class="inline-clean-29">
+            <div class="inline-clean-29">
               <button id="btn-check-low" class="btn primary">
                 <i class="fa-solid fa-triangle-exclamation"></i>
                 <span>Quét tồn hiện tại</span>
@@ -535,12 +576,7 @@ try {
               </thead>
               <tbody id="low-body">
                 <tr>
-                  <td
-                    colspan="6"
-                    
-                   class="inline-clean-27">
-                    Chưa quét
-                  </td>
+                  <td colspan="6" class="inline-clean-27">Chưa quét</td>
                 </tr>
               </tbody>
             </table>
