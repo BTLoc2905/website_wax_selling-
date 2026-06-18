@@ -31,3 +31,5 @@ define('DB_NAME', $_ENV['DB_NAME'] ?? 'fixedweb');
 define('DB_USER', $_ENV['DB_USER'] ?? 'root');
 define('DB_PASS', $_ENV['DB_PASS'] ?? '');
 define('DB_CHARSET', $_ENV['DB_CHARSET'] ?? 'utf8mb4');
+define('APP_BASE_PATH', trim((string)($_ENV['APP_BASE_PATH'] ?? '')));
+define('APP_URL', trim((string)($_ENV['APP_URL'] ?? '')));

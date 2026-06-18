@@ -66,6 +66,12 @@ function app_base_path() {
         return $base;
     }
 
+    $configuredBase = trim((string)(APP_BASE_PATH ?? ''));
+    if ($configuredBase !== '') {
+        $base = '/' . trim(str_replace('\\', '/', $configuredBase), '/') . '/';
+        return $base;
+    }
+
     $docRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '') ?: '';
     $incDir = realpath(__DIR__) ?: '';
 
@@ -125,6 +131,12 @@ function app_rel_url($path = '') {
 function app_origin() {
     static $origin = null;
     if ($origin !== null) {
+        return $origin;
+    }
+
+    $configuredOrigin = trim((string)(APP_URL ?? ''));
+    if ($configuredOrigin !== '') {
+        $origin = rtrim($configuredOrigin, '/');
         return $origin;
     }
 

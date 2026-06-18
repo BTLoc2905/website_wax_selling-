@@ -6,7 +6,17 @@ function db_connect() {
     if ($conn === null) {
         $conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
         if ($conn->connect_errno) {
-            die('Kết nối CSDL thất bại: ' . $conn->connect_error);
+            $dbName = preg_replace('/[^A-Za-z0-9_]/', '', (string)DB_NAME);
+            $fallback = @new mysqli(DB_HOST, DB_USER, DB_PASS);
+            if ($fallback && !$fallback->connect_errno && $dbName !== '') {
+                if (!$fallback->query("CREATE DATABASE IF NOT EXISTS `$dbName` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci")) {
+                    die('Kết nối CSDL thất bại: ' . $conn->connect_error);
+                }
+                $fallback->select_db($dbName);
+                $conn = $fallback;
+            } else {
+                die('Kết nối CSDL thất bại: ' . $conn->connect_error);
+            }
         }
         $conn->set_charset(DB_CHARSET);
         db_initialize_schema_if_missing($conn);
