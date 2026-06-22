@@ -3,1061 +3,617 @@ require_once __DIR__ . '/includes/common.php';
 $user = current_user();
 ?>
 <!DOCTYPE html>
-<html lang="vi">
+<html class="light" lang="vi">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tin tức</title>
-
-    <link rel="stylesheet" href="./bootstrap-4.6.2-dist/css/bootstrap.css" crossorigin="anonymous">
-    <link rel="stylesheet" href="./fontawesome-free-6.7.2-web/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="./assets/css/normalize.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="<?php echo h(asset_versioned_url('./assets/css/style.css')); ?>">
-    <link rel="stylesheet" href="./assets/css/base.css">
-
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Tin Tức | QUÝ TỘC 1800</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./fontawesome-free-6.7.2-web/css/all.min.css" />
     <style>
-        img {
-            max-width: 100%;
-            display: block
-        }
-        
-        a {
-            color: #0d6efd;
-            text-decoration: none;
-            transition: color .2s ease
-        }
-        
-        .container {
-            max-width: 1140px;
-            margin: 0 auto;
-            padding: 0 14px;
-        }
-        
-        .row {
-            display: flex;
-            flex-wrap: wrap;
-            margin: 0 -8px
-        }
-        
-        .col {
-            padding: 0 8px
-        }
-        /* Grid sẵn có */
-        
-        .col-xs-12 {
-            flex: 0 0 100%;
-            max-width: 100%
-        }
-        
-        .col-md-9 {
-            flex: 0 0 75%;
-            max-width: 75%
-        }
-        
-        .col-md-3 {
-            flex: 0 0 25%;
-            max-width: 25%
-        }
-        
-        .col-md-push-3 {
-            order: 2
-        }
-        
-        .col-md-pull-9 {
-            order: 1
-        }
-        
-        @media (max-width:991px) {
-            .col-md-9,
-            .col-md-3 {
-                flex: 0 0 100%;
-                max-width: 100%
-            }
-            .col-md-push-3,
-            .col-md-pull-9 {
-                order: initial
-            }
-        }
-        /* link trong topbar */
-        
-        .topbar-right a {
-            margin-left: 10px;
-            padding: 5px 12px;
-            font-size: 13px;
-            text-decoration: none;
-            border-radius: 4px;
-            transition: all 0.3s ease;
-        }
-        /* viền đen, chữ đen */
-        
-        .btn-outline {
-            border: 1px solid #333;
-            color: #333;
-        }
-        
-        .btn-outline:hover {
-            background: #333;
-            color: #fff;
-        }
-        /* nút đen, chữ trắng */
-        
-        .btn-primary {
-            background: #333;
-            color: #fff;
-            border: 1px solid #333;
-            border-radius: 4px;
-            padding: 5px 12px;
-            /* giống topbar-right a */
-            font-size: 13px;
-            text-decoration: none;
-            /* để không bị gạch */
-            transition: all 0.3s ease;
-        }
-        
-        .btn-primary:hover {
-            background: #555;
-        }
-        /* ===== BREADCRUMB ===== */
-        
-        .bread-crumb {
-            padding: 12px 0;
-            border-bottom: 1px solid #e5e7eb;
-            background: transparent;
-        }
-        
-        .breadcrumb {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 13px;
-            background: transparent!important;
-        }
-        
-        .breadcrumb li {
-            color: #999;
-            display: flex;
-            align-items: center;
-        }
-        
-        .breadcrumb li.home a {
-            font-weight: 600;
-            color: #666;
-        }
-        
-        .breadcrumb li.home a:hover {
-            color: #111;
-        }
-        
-        .breadcrumb .sep {
-            color: #ddd;
-        }
-        
-        .breadcrumb li strong span {
-            color: #111;
-            font-weight: 600;
-        }
-        
-        .page_title {
-            font-size: 28px;
-            margin: 20px 0 18px;
-            color: #111;
-            font-weight: 700;
-        }
-        /* ===== MAIN CONTENT ===== */
-        
-        .right-content {
-            margin-bottom: 40px;
-        }
-        
-        .list-blogs .row {
-            margin-top: 0;
-        }
-        
-        .blog_xxx {
-            padding: 0 8px;
-            margin-bottom: 20px;
-        }
-        
-        .blog-item {
-            display: flex;
-            gap: 16px;
-            padding: 0;
-            border: none;
-            border-radius: 14px;
-            background: #fff;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-            transition: transform .25s ease, box-shadow .25s ease;
-        }
-        
-        .blog-item:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
-        }
-        
-        .blog-item-thumbnail {
-            flex: 0 0 200px;
-            max-width: 200px;
-            min-height: 200px;
-        }
-        
-        .blog-item-thumbnail .thumb {
-            display: block;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-        }
-        
-        .blog-item-thumbnail img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 0;
-            transition: transform .3s ease;
-        }
-        
-        .blog-item-thumbnail img:hover {
-            transform: scale(1.04);
-        }
-        
-        .blog-item-info {
-            flex: 1 1 auto;
-            min-width: 0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .blog-item-name {
-            margin: 0 0 10px;
-            font-size: 18px;
-            line-height: 1.4;
-            font-weight: 700;
-        }
-        
-        .blog-item-name a {
-            color: #111;
-        }
-        
-        .blog-item-name a:hover {
-            color: #0d6efd;
-        }
-        
-        .date {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-            color: #999;
-            font-size: 13px;
-            margin-bottom: 10px;
-        }
-        
-        .post-time,
-        .news_home_content_short_time {
-            white-space: nowrap;
-        }
-        
-        .blog-item-summary {
-            margin: 0 0 14px;
-            color: #666;
-            line-height: 1.6;
-            font-size: 14px;
-            flex: 1 1 auto;
-        }
-        
-        .news_post_loop_more .btn {
-            display: inline-block;
-            padding: 9px 16px;
-            border-radius: 8px;
-            background: #f5f5f5;
-            color: #111;
-            font-size: 13px;
-            border: 1px solid #e5e7eb;
-            transition: background .2s ease, color .2s ease, border-color .2s ease;
-            font-weight: 600;
-            align-self: flex-start;
-        }
-        
-        .news_post_loop_more .btn:hover {
-            background: #111;
-            color: #fff;
-            border-color: #111;
-        }
-        
-        @media (max-width:767px) {
-            .blog-item {
-                flex-direction: column;
-            }
-            .blog-item-thumbnail {
-                flex: 0 0 auto;
-                max-width: 100%;
-                min-height: 180px;
-            }
-            .blog-item-thumbnail img {
-                height: 180px;
-            }
-        }
-        /* ===== SIDEBAR ===== */
-        
-        .left-content .aside-item {
-            margin-bottom: 20px;
-        }
-        
-        .aside-title {
-            margin: 0 0 14px;
-        }
-        
-        .aside-title .title-head {
-            font-size: 16px;
-            margin: 0;
-            display: inline-block;
-            border: none;
-            border-bottom: 2px solid #111;
-            padding: 0 0 6px;
-            font-weight: 700;
-            color: #111;
-        }
-        
-        .aside-title .title-head span a {
-            color: #111;
-        }
-        
-        .aside-title .title-head span a:hover {
-            color: #0d6efd;
-        }
-        
-        .blog-list .loop-blog {
-            padding: 12px 0;
-            border-bottom: 1px solid #f0f0f0;
-        }
-        
-        .blog-list .loop-blog:last-child {
-            border-bottom: none;
-        }
-        
-        .blog-list h3 {
-            font-size: 13px;
-            margin: 0 0 6px;
-            font-weight: 700;
-            color: #111;
-            line-height: 1.5;
-        }
-        
-        .blog-list .date {
-            font-size: 12px;
-            color: #999;
-        }
-        
-        .blog-aside a {
-            text-decoration: none;
-            color: #333;
-        }
-        
-        .blog-aside a:hover {
-            color: #0d6efd;
-        }
-        
-        .banner_blogs .widget {
-            margin-top: 20px;
-        }
-        
-        .banner_blogs .widget img {
-            width: 100%;
-            height: auto;
-            border-radius: 10px;
-            border: 1px solid #e5e7eb;
-        }
-        
-        .margin-bottom-50 {
-            margin-bottom: 50px
-        }
-        
-        .text-center {
-            text-align: center
-        }
-        
-        .hidden-xs,
-        .hidden-sm {
-            display: block
-        }
-        
-        @media (max-width:767px) {
-            .hidden-xs {
-                display: none
-            }
-        }
-        
-        @media (min-width:768px) and (max-width:991px) {
-            .hidden-sm {
-                display: none
-            }
-        }
-        /* ====== 30/70 layout mới ====== */
-        
-        @media (min-width:992px) {
-            .col-30 {
-                flex: 0 0 30%;
-                max-width: 30%
-            }
-            .col-70 {
-                flex: 0 0 70%;
-                max-width: 70%
-            }
-            .order-lg-1 {
-                order: 1
-            }
-            .order-lg-2 {
-                order: 2
-            }
-        }
-        /* Khoảng cách giữa 2 cột */
-        
-        .sidebar-pad {
-            padding-right: 24px
-        }
-        
-        .content-pad {
-            padding-left: 24px
-        }
-        /* Đảm bảo sidebar full trong cột */
-        
-        .sidebar-pad .col-md-3,
-        .sidebar-pad .col-md-pull-9 {
-            flex: 0 0 100%!important;
-            max-width: 100%!important;
-            order: initial!important
-        }
+        :root { --soft-cream: #FDFBF7; }
+        body { background-color: var(--soft-cream); font-family: 'Inter', sans-serif; color: #1a1c1c; }
+        .font-sans { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        html { scroll-behavior: smooth; }
+        .grain-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; opacity: 0.03; background-image: url("https://www.transparenttextures.com/patterns/paper.png"); }
     </style>
-    <link rel="stylesheet" href="./assets/css/clean-styles.css" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f3f3f3",
+                        "secondary-fixed-dim": "#c7c6c6",
+                        "outline": "#747878",
+                        "background": "#FDFBF7",
+                        "surface-bright": "#f9f9f9",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#1a1c1c",
+                        "primary-fixed": "#e5e2e1",
+                        "tertiary-fixed": "#e2e2e2",
+                        "tertiary": "#000000",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "on-secondary-container": "#646464",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-primary-container": "#858383",
+                        "on-error": "#ffffff",
+                        "primary-container": "#1c1b1b",
+                        "on-primary-fixed-variant": "#474746",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2f3131",
+                        "surface-container": "#eeeeee",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#5f5e5e",
+                        "secondary": "#5e5e5e",
+                        "surface-dim": "#dadada",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-secondary-fixed-variant": "#464747",
+                        "inverse-on-surface": "#f1f1f1",
+                        "secondary-fixed": "#e3e2e2",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-variant": "#e2e2e2",
+                        "on-tertiary-container": "#838484",
+                        "on-surface-variant": "#444748",
+                        "outline-variant": "#c4c7c7",
+                        "surface": "#FDFBF7",
+                        "primary": "#1A1A1A",
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "secondary-container": "#e3e2e2",
+                        "surface-container-high": "#e8e8e8",
+                        "tertiary-container": "#1a1c1c",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-background": "#1a1c1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "48px",
+                        "sm": "12px",
+                        "max-width": "1440px",
+                        "margin-mobile": "16px",
+                        "xl": "80px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "base": "8px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"],
+                        "label-sm": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "headline-lg": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
 </head>
 
-<body>
-    <?php render_topbar(); ?>
+<body class="bg-background text-on-background antialiased">
+    <div class="grain-overlay"></div>
 
-    <header class="mid-header">
-        <div class="container">
-            <div class="header-main">
-                <div class="header-left">
-                    <!-- Chặn autofill & gõ dấu ok -->
-                    <form action="./Product/product.php" method="get" class="search-bar" autocomplete="off">
-                        <input type="text" name="query" placeholder="Tìm kiếm" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="search" />
-                        <button type="submit" aria-label="Tìm kiếm">
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </button>
-                    </form>
-                </div>
-
-                <div class="header-center">
-                    <a href="./index.php" class="logo">
-                        <img src="./assets/images/logo.jpg" alt="GENTLEMAN">
+    <!-- TopNavBar -->
+    <nav class="w-full top-0 sticky z-40 bg-surface border-b border-tertiary-fixed" id="main-nav">
+        <div class="flex justify-between items-center px-margin-desktop py-[20px] max-w-max-width mx-auto">
+            <!-- Brand Logo -->
+            <a class="font-display-lg text-2xl tracking-tighter text-primary" href="./index.php">
+                <img src="./assets/images/logo.jpg" alt="Quý Tộc 1800 Logo" class="h-8 w-auto" />
+            </a>
+            <!-- Navigation Links -->
+            <div class="hidden md:flex gap-lg items-center">
+                <a class="font-label-md text-label-md uppercase tracking-widest text-secondary hover:text-primary pb-2 transition-all"
+                    href="./index.php">TRANG CHỦ</a>
+                <a class="font-label-md text-label-md uppercase tracking-widest text-secondary hover:text-primary pb-2 transition-all"
+                    href="./Product/product.php">SẢN PHẨM</a>
+                <a class="font-label-md text-label-md uppercase tracking-widest text-secondary hover:text-primary pb-2 transition-all"
+                    href="./about.php">GIỚI THIỆU</a>
+                <a class="font-label-md text-label-md uppercase tracking-widest text-primary border-b-2 border-primary pb-2 transition-all"
+                    href="./news.php">TIN TỨC</a>
+                <a class="font-label-md text-label-md uppercase tracking-widest text-secondary hover:text-primary pb-2 transition-all"
+                    href="./contact.php">LIÊN HỆ</a>
+            </div>
+            <!-- Trailing Actions -->
+            <div class="flex items-center gap-md">
+                <form action="./Product/product.php" method="get" class="relative hidden sm:block">
+                    <input name="q"
+                        class="w-[250px] bg-transparent border-b border-outline-variant focus:border-primary focus:ring-0 text-sm py-1 pr-8 placeholder:text-secondary-fixed-dim font-label-sm"
+                        placeholder="Tìm kiếm..." type="text" />
+                    <button type="submit" class="absolute right-0 top-1/2 -translate-y-1/2 text-secondary text-lg">
+                        <span class="material-symbols-outlined">search</span>
+                    </button>
+                </form>
+                <a href="./cart.php" class="relative hover:opacity-70 transition-opacity">
+                    <span class="material-symbols-outlined text-primary">shopping_cart</span>
+                    <span class="absolute -top-2 -right-2 bg-primary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center cart-count">0</span>
+                </a>
+                <?php if ($user): ?>
+                    <a href="./account/profile.php" class="hover:opacity-70 transition-opacity flex items-center gap-1">
+                        <span class="material-symbols-outlined text-primary">account_circle</span>
+                        <span class="hidden lg:inline text-xs font-label-sm"><?php echo h($user['full_name']); ?></span>
                     </a>
-                </div>
-
-                <div class="header-right">
-                    <a href="./cart.php" class="cart-link">
-                        <i class="fa-solid fa-cart-shopping"></i> GIỎ HÀNG (<span class="cart-count">0</span>)
+                <?php else: ?>
+                    <a href="./account/login.php" class="hover:opacity-70 transition-opacity">
+                        <span class="material-symbols-outlined text-primary">login</span>
                     </a>
-                </div>
+                <?php endif; ?>
+                <button class="md:hidden">
+                    <span class="material-symbols-outlined text-primary">menu</span>
+                </button>
             </div>
         </div>
-    </header>
-
-    <nav class="main-nav">
-        <ul>
-            <li><a href="./index.php">TRANG CHỦ</a></li>
-            <li><a href="./about.php">GIỚI THIỆU</a></li>
-            <li><a href="./Product/product.php" class="js-products-url">SẢN PHẨM</a></li>
-            <li><a href="./news.php">TIN TỨC</a></li>
-            <li><a href="./contact.php">LIÊN HỆ</a></li>
-        </ul>
     </nav>
 
-    <script>
-        (function(w, d) {
-            // Lấy URL trang sản phẩm từ menu (ưu tiên .js-products-url)
-            function getProductsURL() {
-                var a = d.querySelector('nav.main-nav a.js-products-url') ||
-                    d.querySelector('nav.main-nav a[href*="/Product"]');
-                return (a && a.getAttribute('href')) ? a.getAttribute('href') : './Product/product.php';
-            }
-
-            var form = d.querySelector('.search-bar');
-            if (!form) return;
-
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-
-                var input = form.querySelector('input[name="query"], input[name="q"]');
-                var q = (input && input.value || '').trim().replace(/\s+/g, ' ');
-
-                var raw = getProductsURL();
-                var base = raw.split('?')[0].split('#')[0];
-
-                var href = q ? base + '?q=' + encodeURIComponent(q) : base;
-
-                // GIỮ LINK TƯƠNG ĐỐI
-                w.location.href = href;
-            }, {
-                passive: false
-            });
-
-        })(window, document);
-    </script>
-    <script>
-        (function(w, d) {
-            // gọi sau khi auth sẵn sàng
-            function makeWelcomeClickable() {
-                // ưu tiên phần tử của header mới
-                var el = d.querySelector('.welcome-user');
-                if (el) {
-                    // đã là <a>, đảm bảo đúng href
-                    el.setAttribute('href', './account/profile.php');
-                    return;
-                }
-
-                // các trường hợp site cũ: #welcomeName, [data-welcome-name], .js-welcome-name
-                var target = d.querySelector('#welcomeName, [data-welcome-name], .js-welcome-name');
-                if (!target) return;
-
-                // nếu chưa phải <a>, bọc lại thành <a>
-                if (target.tagName !== 'A') {
-                    var a = d.createElement('a');
-                    a.href = './account/profile.php';
-                    a.className = 'welcome-link';
-                    // chuyển toàn bộ nội dung vào <a>
-                    while (target.firstChild) a.appendChild(target.firstChild);
-                    target.appendChild(a);
-                } else {
-                    // đã là <a> thì gán href đúng
-                    target.setAttribute('href', './account/profile.php');
-                }
-            }
-
-            // chạy khi auth ready, và dự phòng nếu auth đã sẵn sàng
-            d.addEventListener('auth:ready', makeWelcomeClickable);
-            if (w.AUTH && w.AUTH.ready) makeWelcomeClickable();
-        })(window, document);
-    </script>
-
-
-
-    <!-- BREADCRUMB -->
-    <section class="bread-crumb">
-        <span class="crumb-border"></span>
-        <div class="container">
-            <div class="row">
-                <div class="col-xs-12">
-                    <ul class="breadcrumb">
-                        <li class="home">
-                            <a href="./index.php"><span>Trang chủ</span></a>
-                            <span class="mr_lr">&nbsp;<i class="fa fa-angle-right"></i>&nbsp;</span>
-                        </li>
-                        <li><strong><span>Tin tức</span></strong></li>
-                    </ul>
-                </div>
+    <main>
+        <!-- Breadcrumb -->
+        <section class="max-w-max-width mx-auto px-margin-desktop py-4 border-b border-black/5">
+            <div class="flex items-center gap-2 text-[11px] font-label-sm uppercase tracking-widest text-secondary">
+                <a href="./index.php" class="hover:text-primary transition-colors">Trang chủ</a>
+                <span class="material-symbols-outlined text-sm">chevron_right</span>
+                <span class="text-primary">Tin tức</span>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- PAGE CONTENT -->
-    <div class="container" itemscope itemtype="">
-        <meta itemprop="name" content="Tin tức">
-        <meta itemprop="description" content="Chào mừng quý khách đến với Gentleman - website mua sắm thời trang hàng đầu Việt Nam. Ở Gentleman, quý khách sẽ có những trải nghiệm mua sắm vô cùng thú vị!">
+        <!-- News Content Section -->
+        <section class="max-w-max-width mx-auto px-margin-desktop py-16">
+            <div class="flex flex-col lg:flex-row gap-12">
 
-        <div class="row" id="latest-news">
-            <div class="box-heading col-xs-12">
-                <h1 class="inline-clean-46">Tin tức</h1>
-            </div>
-
-            <!-- SIDEBAR (30%) -->
-            <aside class="col col-30 order-lg-1 sidebar-pad" id="sidebar-latest">
-                <style>
-                    /* Sidebar ăn full chiều rộng cột 50% bên ngoài */
-                    
-                    .sidebar-box {
-                        width: 100%;
-                        padding: 0 20px;
-                    }
-                    /* Item trong sidebar gọn gàng */
-                    
-                    .sidebar-box .loop-blog {
-                        padding: 12px 0;
-                        border-bottom: 1px dashed #e9e9e9;
-                    }
-                    
-                    .sidebar-box .loop-blog:last-child {
-                        border-bottom: none;
-                    }
-                    
-                    .sidebar-box .name-right h3 {
-                        font-size: 16px;
-                        line-height: 1.4;
-                        margin: 0 0 6px;
-                    }
-                    
-                    .sidebar-box .date {
-                        font-size: 13px;
-                        color: #999;
-                    }
-                    /* Banner responsive + khoảng cách */
-                    
-                    .banner_blogs .widget {
-                        margin-top: 16px;
-                    }
-                    
-                    .banner_blogs img {
-                        max-width: 100%;
-                        height: auto;
-                        display: block;
-                        border-radius: 6px;
-                    }
-                    
-                    @media (min-width: 992px) {
-                        .sidebar-box {
-                            padding: 0 24px;
-                        }
-                        /* nhích “sang 1 xíu” cho thoáng ở desktop */
-                    }
-                </style>
-
-                <aside class="blog_hai left left-content sidebar-box">
-                    <div class="blog-aside aside-item">
-                        <div>
-                            <div class="aside-title">
-                                <h2 class="title-head inline-clean-47">
-                                    <span><a href="./news.php" title="Bài viết mới nhất">Bài viết mới nhất</a></span>
-                                </h2>
-                            </div>
-
-                            <div class="aside-content">
-                                <div class="blog-list blog-image-list">
-
-                                    <div class="loop-blog">
-                                        <div class="name-right">
-                                            <h3>
-                                                <a href="./News_Section/gold_digger.php" target="_blank">
-                  Sáp Vuốt Tóc By Vilain Gold Digger – Giữ nếp mạnh, không bóng
-                </a>
-                                            </h3>
-                                            <div class="date">29/09/2025</div>
-                                        </div>
-                                    </div>
-
-                                    <div class="loop-blog">
-                                        <div class="name-right">
-                                            <h3><a href="./News_Section/tutorial.php">Hướng dẫn sử dụng sáp vuốt tóc đúng cách</a></h3>
-                                            <div class="date">29/09/2025</div>
-                                        </div>
-                                    </div>
-
-                                    <div class="loop-blog">
-                                        <div class="name-right">
-                                            <h3>
-                                                <a href="./News_Section/hint.php">
-                  Gợi ý loại sáp vuốt tóc nam tốt nhất nên dùng thử một lần trong đời
-                </a>
-                                            </h3>
-                                            <div class="date">29/09/2025</div>
-                                        </div>
-                                    </div>
-
-                                    <div class="loop-blog">
-                                        <div class="name-right">
-                                            <h3>
-                                                <a href="./News_Section/maintenance.php">
-                  Cách bảo quản sáp vuốt tóc để dùng lâu và hiệu quả
-                </a>
-                                            </h3>
-                                            <div class="date">29/09/2025</div>
-                                        </div>
-                                    </div>
-
-                                    <div class="loop-blog">
-                                        <div class="name-right">
-                                            <h3><a href="./News_Section/distinguish.php">Cách phân biệt sáp vuốt tóc thật và giả</a></h3>
-                                            <div class="date">29/09/2025</div>
-                                        </div>
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
+                <!-- Main Content (70%) -->
+                <div class="flex-1 lg:w-0">
+                    <!-- Section Header -->
+                    <div class="mb-10 pb-4 border-b border-black/10">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-black/40 mb-2">Cập nhật mới nhất</p>
+                        <h2 class="text-2xl font-light">Tất Cả Bài Viết</h2>
                     </div>
 
-                    <!-- Banners -->
-                    <div class="banner_blogs d-none d-md-block">
-                        <div class="widget banner-sidebar-1">
-                            <a href="#" title="Banner blog 1">
-                                <img loading="lazy" src="./assets/images/bray.png" alt="THE MAN">
-                            </a>
-                        </div>
-                        <div class="widget banner-sidebar-2">
-                            <a href="#" title="Banner blog 2">
-                                <img loading="lazy" src="./assets/images/ship.jpg" alt="THE MAN">
-                            </a>
-                        </div>
-                    </div>
-                </aside>
-            </aside>
+                    <!-- Article List -->
+                    <div class="space-y-8">
 
-            <!-- MAIN (70%) -->
-            <section class="right-content margin-bottom-50 col col-70 order-lg-2 content-pad">
-                <section class="list-blogs blog-main">
-                    <div class="row">
-
-                        <!-- Item 1 -->
-                        <div class="col col-xs-12 blog_xxx">
-                            <article class="blog-item">
-                                <div class="blog-item-thumbnail">
-                                    <a class="thumb" href="./News_Section/gold_digger.php" target="_blank" title="Sáp Vuốt Tóc By Vilain Gold Digger">
-                                        <img loading="lazy" src="./assets/images/OIP.webp" alt="Sáp Vuốt Tóc By Vilain Gold Digger">
-                                    </a>
-                                </div>
-                                <div class="blog-item-info">
-                                    <h3 class="blog-item-name">
-                                        <a href="./News_Section/gold_digger.php" target="_blank" title="Sáp Vuốt Tóc By Vilain Gold Digger">
-                      Sáp Vuốt Tóc By Vilain Gold Digger – Giữ nếp mạnh, không bóng
-                    </a>
+                        <!-- Article 1 -->
+                        <article class="group flex flex-col sm:flex-row gap-6 bg-white border border-black/5 hover:border-black/15 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 overflow-hidden">
+                            <a href="./News_Section/gold_digger.php" target="_blank"
+                                class="flex-none w-full sm:w-48 h-48 overflow-hidden bg-surface-container">
+                                <img loading="lazy" src="./assets/images/OIP.webp"
+                                    alt="Sáp Vuốt Tóc By Vilain Gold Digger"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            </a>
+                            <div class="flex flex-col justify-between p-5 flex-1">
+                                <div>
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-black/40">Đăng ngày 29/09/2025</span>
+                                        <span class="text-black/20">·</span>
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-black/40">Nobility</span>
+                                    </div>
+                                    <h3 class="text-base font-semibold leading-snug mb-3 group-hover:text-secondary transition-colors">
+                                        <a href="./News_Section/gold_digger.php" target="_blank">
+                                            Sáp Vuốt Tóc By Vilain Gold Digger – Giữ nếp mạnh, không bóng
+                                        </a>
                                     </h3>
-                                    <div class="date">
-                                        <div class="post-time">Đăng ngày&nbsp;29/09/2025</div>
-                                        <div class="news_home_content_short_time">bởi <span>Nobility</span></div>
-                                    </div>
-                                    <p class="blog-item-summary">
+                                    <p class="text-sm text-secondary leading-relaxed line-clamp-3">
                                         By Vilain Gold Digger là dòng sáp cao cấp đến từ Đan Mạch, nổi bật với khả năng giữ nếp siêu mạnh (Strong Hold) và độ bóng 0% cho mái tóc tự nhiên. Sản phẩm phù hợp cho mọi kiểu tóc từ Undercut, Side Part, đến Pompadour, giúp anh em tự tin cả ngày dài.
                                     </p>
-                                    <div class="news_post_loop_more">
-                                        <a class="btn btn-primary" target="_blank" href="./News_Section/gold_digger.php" title="Xem chi tiết">Xem chi tiết</a>
-                                    </div>
                                 </div>
-                            </article>
-                        </div>
-
-                        <!-- Item 2 -->
-                        <div class="col col-xs-12 blog_xxx">
-                            <article class="blog-item">
-                                <div class="blog-item-thumbnail">
-                                    <a class="thumb" href="./News_Section/tutorial.php" target="_blank" title="Hướng dẫn sử dụng sáp vuốt tóc">
-                                        <img loading="lazy" src="./assets/images/huong_dan.jpg" alt="Hướng dẫn sử dụng sáp vuốt tóc">
+                                <div class="mt-4">
+                                    <a href="./News_Section/gold_digger.php" target="_blank"
+                                        class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest border-b border-black pb-0.5 hover:opacity-50 transition-opacity">
+                                        Xem chi tiết
+                                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
                                     </a>
                                 </div>
-                                <div class="blog-item-info">
-                                    <h3 class="blog-item-name">
-                                        <a href="./News_Section/tutorial.php" target="_blank" title="Hướng dẫn sử dụng sáp vuốt tóc">
-                      Hướng dẫn sử dụng sáp vuốt tóc đúng cách
-                    </a>
-                                    </h3>
-                                    <div class="date">
-                                        <div class="post-time">Đăng ngày&nbsp;29/09/2025</div>
-                                        <div class="news_home_content_short_time">bởi <span>Nobility</span></div>
-                                    </div>
-                                    <p class="blog-item-summary">
-                                        Để có một kiểu tóc đẹp và giữ nếp lâu, việc sử dụng sáp đúng cách rất quan trọng. Lấy một lượng sáp vừa đủ, xoa đều ra lòng bàn tay, sau đó vuốt từ chân tóc đến ngọn để tạo form mong muốn. Hãy nhớ rằng dùng quá nhiều sáp có thể khiến tóc bết dính. Xem
-                                        ngay hướng dẫn chi tiết để tối ưu hiệu quả tạo kiểu!
-                                    </p>
-                                    <div class="news_post_loop_more">
-                                        <a class="btn btn-primary" href="./News_Section/tutorial.php" target="_blank" title="Xem chi tiết">Xem chi tiết</a>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
+                            </div>
+                        </article>
 
-                        <!-- Item 3 -->
-                        <div class="col col-xs-12 blog_xxx">
-                            <article class="blog-item">
-                                <div class="blog-item-thumbnail">
-                                    <a class="thumb" href="./News_Section/hint.php" target="_blank" title="Gợi ý loại sáp vuốt tóc nam nên dùng thử một lần trong đời">
-                                        <img loading="lazy" src="./assets/images/dung1lan.jpg" alt="Gợi ý loại sáp vuốt tóc nam nên dùng thử">
+                        <!-- Article 2 -->
+                        <article class="group flex flex-col sm:flex-row gap-6 bg-white border border-black/5 hover:border-black/15 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 overflow-hidden">
+                            <a href="./News_Section/tutorial.php" target="_blank"
+                                class="flex-none w-full sm:w-48 h-48 overflow-hidden bg-surface-container">
+                                <img loading="lazy" src="./assets/images/huong_dan.jpg"
+                                    alt="Hướng dẫn sử dụng sáp vuốt tóc"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            </a>
+                            <div class="flex flex-col justify-between p-5 flex-1">
+                                <div>
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-black/40">Đăng ngày 29/09/2025</span>
+                                        <span class="text-black/20">·</span>
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-black/40">Nobility</span>
+                                    </div>
+                                    <h3 class="text-base font-semibold leading-snug mb-3 group-hover:text-secondary transition-colors">
+                                        <a href="./News_Section/tutorial.php" target="_blank">
+                                            Hướng dẫn sử dụng sáp vuốt tóc đúng cách
+                                        </a>
+                                    </h3>
+                                    <p class="text-sm text-secondary leading-relaxed line-clamp-3">
+                                        Để có một kiểu tóc đẹp và giữ nếp lâu, việc sử dụng sáp đúng cách rất quan trọng. Lấy một lượng sáp vừa đủ, xoa đều ra lòng bàn tay, sau đó vuốt từ chân tóc đến ngọn để tạo form mong muốn. Hãy nhớ rằng dùng quá nhiều sáp có thể khiến tóc bết dính. Xem ngay hướng dẫn chi tiết để tối ưu hiệu quả tạo kiểu!
+                                    </p>
+                                </div>
+                                <div class="mt-4">
+                                    <a href="./News_Section/tutorial.php" target="_blank"
+                                        class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest border-b border-black pb-0.5 hover:opacity-50 transition-opacity">
+                                        Xem chi tiết
+                                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
                                     </a>
                                 </div>
-                                <div class="blog-item-info">
-                                    <h3 class="blog-item-name">
-                                        <a href="./News_Section/hint.php" target="_blank" title="Gợi ý loại sáp vuốt tóc nam nên dùng thử một lần trong đời">
-                      Gợi ý loại sáp vuốt tóc nam tốt nhất nên dùng thử một lần trong đời
-                    </a>
-                                    </h3>
-                                    <div class="date">
-                                        <div class="post-time">Đăng ngày&nbsp;29/09/2025</div>
-                                        <div class="news_home_content_short_time">bởi <span>Nobility</span></div>
-                                    </div>
-                                    <p class="blog-item-summary">
-                                        Trên thị trường có rất nhiều loại sáp với chất lượng và mức giá khác nhau. Tuy nhiên, một số dòng sáp cao cấp như By Vilain Gold Digger, Clay Wax hay Morris Motley luôn được giới trẻ ưa chuộng nhờ khả năng giữ nếp mạnh mẽ, mùi hương dễ chịu và không gây
-                                        bết dính. Đây là những lựa chọn mà bạn nên thử ít nhất một lần trong đời.
-                                    </p>
-                                    <div class="news_post_loop_more">
-                                        <a class="btn btn-primary" href="./News_Section/hint.php" target="_blank" title="Xem chi tiết">Xem chi tiết</a>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
+                            </div>
+                        </article>
 
-                        <!-- Item 4 -->
-                        <div class="col col-xs-12 blog_xxx">
-                            <article class="blog-item">
-                                <div class="blog-item-thumbnail">
-                                    <a class="thumb" href="./News_Section/maintenance.php" target="_blank" title="Cách bảo quản sáp vuốt tóc">
-                                        <img loading="lazy" src="./assets/images/cach_bao_quan.jpg" alt="Cách bảo quản sáp vuốt tóc">
+                        <!-- Article 3 -->
+                        <article class="group flex flex-col sm:flex-row gap-6 bg-white border border-black/5 hover:border-black/15 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 overflow-hidden">
+                            <a href="./News_Section/hint.php" target="_blank"
+                                class="flex-none w-full sm:w-48 h-48 overflow-hidden bg-surface-container">
+                                <img loading="lazy" src="./assets/images/dung1lan.jpg"
+                                    alt="Gợi ý loại sáp vuốt tóc nam nên dùng thử"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            </a>
+                            <div class="flex flex-col justify-between p-5 flex-1">
+                                <div>
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-black/40">Đăng ngày 29/09/2025</span>
+                                        <span class="text-black/20">·</span>
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-black/40">Nobility</span>
+                                    </div>
+                                    <h3 class="text-base font-semibold leading-snug mb-3 group-hover:text-secondary transition-colors">
+                                        <a href="./News_Section/hint.php" target="_blank">
+                                            Gợi ý loại sáp vuốt tóc nam tốt nhất nên dùng thử một lần trong đời
+                                        </a>
+                                    </h3>
+                                    <p class="text-sm text-secondary leading-relaxed line-clamp-3">
+                                        Trên thị trường có rất nhiều loại sáp với chất lượng và mức giá khác nhau. Tuy nhiên, một số dòng sáp cao cấp như By Vilain Gold Digger, Clay Wax hay Morris Motley luôn được giới trẻ ưa chuộng nhờ khả năng giữ nếp mạnh mẽ, mùi hương dễ chịu và không gây bết dính.
+                                    </p>
+                                </div>
+                                <div class="mt-4">
+                                    <a href="./News_Section/hint.php" target="_blank"
+                                        class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest border-b border-black pb-0.5 hover:opacity-50 transition-opacity">
+                                        Xem chi tiết
+                                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
                                     </a>
                                 </div>
-                                <div class="blog-item-info">
-                                    <h3 class="blog-item-name">
-                                        <a href="./News_Section/maintenance.php" target="_blank" title="Cách bảo quản sáp vuốt tóc">
-                      Cách bảo quản sáp vuốt tóc để dùng lâu và hiệu quả
-                    </a>
-                                    </h3>
-                                    <div class="date">
-                                        <div class="post-time">Đăng ngày&nbsp;29/09/2025</div>
-                                        <div class="news_home_content_short_time">bởi <span>Nobility</span></div>
-                                    </div>
-                                    <p class="blog-item-summary">
-                                        Để sáp luôn giữ được chất lượng, anh em nên bảo quản sản phẩm nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nhiệt độ quá cao. Sau khi sử dụng, hãy đóng chặt nắp hộp để tránh sáp bị khô hoặc bay mùi. Với cách bảo quản đúng, một hộp sáp có thể dùng
-                                        được rất lâu.
-                                    </p>
-                                    <div class="news_post_loop_more">
-                                        <a class="btn btn-primary" href="./News_Section/maintenance.php" target="_blank" title="Xem chi tiết">Xem chi tiết</a>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
+                            </div>
+                        </article>
 
-                        <!-- Item 5 -->
-                        <div class="col col-xs-12 blog_xxx">
-                            <article class="blog-item">
-                                <div class="blog-item-thumbnail">
-                                    <a class="thumb" href="./News_Section/distinguish.php" target="_blank" title="Cách phân biệt sáp vuốt tóc thật và giả">
-                                        <img loading="lazy" src="./assets/images/phan_biet.jpg" alt="Cách phân biệt sáp vuốt tóc thật và giả">
+                        <!-- Article 4 -->
+                        <article class="group flex flex-col sm:flex-row gap-6 bg-white border border-black/5 hover:border-black/15 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 overflow-hidden">
+                            <a href="./News_Section/maintenance.php" target="_blank"
+                                class="flex-none w-full sm:w-48 h-48 overflow-hidden bg-surface-container">
+                                <img loading="lazy" src="./assets/images/cach_bao_quan.jpg"
+                                    alt="Cách bảo quản sáp vuốt tóc"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            </a>
+                            <div class="flex flex-col justify-between p-5 flex-1">
+                                <div>
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-black/40">Đăng ngày 29/09/2025</span>
+                                        <span class="text-black/20">·</span>
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-black/40">Nobility</span>
+                                    </div>
+                                    <h3 class="text-base font-semibold leading-snug mb-3 group-hover:text-secondary transition-colors">
+                                        <a href="./News_Section/maintenance.php" target="_blank">
+                                            Cách bảo quản sáp vuốt tóc để dùng lâu và hiệu quả
+                                        </a>
+                                    </h3>
+                                    <p class="text-sm text-secondary leading-relaxed line-clamp-3">
+                                        Để sáp luôn giữ được chất lượng, anh em nên bảo quản sản phẩm nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và nhiệt độ quá cao. Sau khi sử dụng, hãy đóng chặt nắp hộp để tránh sáp bị khô hoặc bay mùi. Với cách bảo quản đúng, một hộp sáp có thể dùng được rất lâu.
+                                    </p>
+                                </div>
+                                <div class="mt-4">
+                                    <a href="./News_Section/maintenance.php" target="_blank"
+                                        class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest border-b border-black pb-0.5 hover:opacity-50 transition-opacity">
+                                        Xem chi tiết
+                                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
                                     </a>
                                 </div>
-                                <div class="blog-item-info">
-                                    <h3 class="blog-item-name">
-                                        <a href="./News_Section/distinguish.php" target="_blank" title="Cách phân biệt sáp vuốt tóc thật và giả">
-                      Cách phân biệt sáp vuốt tóc thật và giả
-                    </a>
+                            </div>
+                        </article>
+
+                        <!-- Article 5 -->
+                        <article class="group flex flex-col sm:flex-row gap-6 bg-white border border-black/5 hover:border-black/15 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 overflow-hidden">
+                            <a href="./News_Section/distinguish.php" target="_blank"
+                                class="flex-none w-full sm:w-48 h-48 overflow-hidden bg-surface-container">
+                                <img loading="lazy" src="./assets/images/phan_biet.jpg"
+                                    alt="Cách phân biệt sáp vuốt tóc thật và giả"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            </a>
+                            <div class="flex flex-col justify-between p-5 flex-1">
+                                <div>
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-black/40">Đăng ngày 29/09/2025</span>
+                                        <span class="text-black/20">·</span>
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-black/40">Nobility</span>
+                                    </div>
+                                    <h3 class="text-base font-semibold leading-snug mb-3 group-hover:text-secondary transition-colors">
+                                        <a href="./News_Section/distinguish.php" target="_blank">
+                                            Cách phân biệt sáp vuốt tóc thật và giả
+                                        </a>
                                     </h3>
-                                    <div class="date">
-                                        <div class="post-time">Đăng ngày&nbsp;29/09/2025</div>
-                                        <div class="news_home_content_short_time">bởi <span>Nobility</span></div>
-                                    </div>
-                                    <p class="blog-item-summary">
-                                        Trên thị trường hiện nay xuất hiện rất nhiều loại sáp vuốt tóc kém chất lượng. Để phân biệt sáp thật và giả, anh em cần chú ý đến bao bì, tem chống giả, mùi hương và chất sáp bên trong. Sáp chính hãng thường có mùi dịu nhẹ, chất sáp mịn và dễ tan khi
-                                        xoa đều. Hãy mua tại cửa hàng uy tín để tránh rủi ro.
+                                    <p class="text-sm text-secondary leading-relaxed line-clamp-3">
+                                        Trên thị trường hiện nay xuất hiện rất nhiều loại sáp vuốt tóc kém chất lượng. Để phân biệt sáp thật và giả, anh em cần chú ý đến bao bì, tem chống giả, mùi hương và chất sáp bên trong. Sáp chính hãng thường có mùi dịu nhẹ, chất sáp mịn và dễ tan khi xoa đều.
                                     </p>
-                                    <div class="news_post_loop_more">
-                                        <a class="btn btn-primary" href="./News_Section/distinguish.php" target="_blank" title="Xem chi tiết">Xem chi tiết</a>
-                                    </div>
                                 </div>
-                            </article>
-                        </div>
+                                <div class="mt-4">
+                                    <a href="./News_Section/distinguish.php" target="_blank"
+                                        class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest border-b border-black pb-0.5 hover:opacity-50 transition-opacity">
+                                        Xem chi tiết
+                                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
 
                     </div>
-                </section>
-
-                <div class="row">
-                    <div class="col col-xs-12 text-center">
-                        <!-- Phân trang nếu cần -->
-                    </div>
+                    <!-- End Article List -->
                 </div>
-            </section>
-        </div>
-    </div>
 
-    <div class="ab-module-article-mostview"></div>
-    <footer class="footer">
-        <div class="site-footer">
-            <div class="top-footer">
-                <div class="container">
-                    <div class="row">
-                        <section class="widget-ft">
-                            <h4 class="title-menu">Thông tin</h4>
-                            <ul class="list-menu">
-                                <li class="li_menu"><a href="./index.php">Trang chủ</a></li>
-                                <li class="li_menu"><a href="./about.php">Giới thiệu</a></li>
-                                <li class="li_menu"><a href="./Product/product.php">Sản phẩm</a></li>
-                                <li class="li_menu"><a href="./news.php">Tin tức</a></li>
-                                <li class="li_menu"><a href="./contact.php">Liên hệ</a></li>
-                            </ul>
-                        </section>
+                <!-- Sidebar (30%) -->
+                <aside class="lg:w-72 flex-none">
+                    <!-- Latest Posts Widget -->
+                    <div class="mb-8">
+                        <div class="pb-3 mb-5 border-b border-black/10">
+                            <h3 class="text-sm font-bold uppercase tracking-widest text-primary">Bài viết mới nhất</h3>
+                        </div>
+                        <div class="space-y-4">
 
-                        <section class="widget-ft">
-                            <h4 class="title-menu">Hỗ trợ</h4>
-                            <ul class="list-menu">
-                                <li class="li_menu"><a href="./index.php">Trang chủ</a></li>
-                                <li class="li_menu"><a href="./about.php">Giới thiệu</a></li>
-                                <li class="li_menu"><a href="./Product/product.php">Sản phẩm</a></li>
-                                <li class="li_menu"><a href="./news.php">Tin tức</a></li>
-                                <li class="li_menu"><a href="./contact.php">Liên hệ</a></li>
-                            </ul>
-                        </section>
+                            <div class="pb-4 border-b border-black/5">
+                                <a href="./News_Section/gold_digger.php" target="_blank"
+                                    class="text-sm font-medium leading-snug text-primary hover:text-secondary transition-colors block mb-1">
+                                    Sáp Vuốt Tóc By Vilain Gold Digger – Giữ nếp mạnh, không bóng
+                                </a>
+                                <span class="text-[11px] text-secondary uppercase tracking-wider">29/09/2025</span>
+                            </div>
 
-                        <section class="widget-ft">
-                            <h4 class="title-menu">Hướng dẫn</h4>
-                            <ul class="list-menu">
-                                <li class="li_menu"><a href="./index.php">Trang chủ</a></li>
-                                <li class="li_menu"><a href="./about.php">Giới thiệu</a></li>
-                                <li class="li_menu"><a href="./Product/product.php">Sản phẩm</a></li>
-                                <li class="li_menu"><a href="./news.php">Tin tức</a></li>
-                                <li class="li_menu"><a href="./contact.php">Liên hệ</a></li>
-                            </ul>
-                        </section>
+                            <div class="pb-4 border-b border-black/5">
+                                <a href="./News_Section/tutorial.php"
+                                    class="text-sm font-medium leading-snug text-primary hover:text-secondary transition-colors block mb-1">
+                                    Hướng dẫn sử dụng sáp vuốt tóc đúng cách
+                                </a>
+                                <span class="text-[11px] text-secondary uppercase tracking-wider">29/09/2025</span>
+                            </div>
 
-                        <section class="widget-ft">
-                            <h4 class="title-menu">Chính sách</h4>
-                            <ul class="list-menu">
-                                <li class="li_menu"><a href="./index.php">Trang chủ</a></li>
-                                <li class="li_menu"><a href="./about.php">Giới thiệu</a></li>
-                                <li class="li_menu"><a href="./Product/product.php">Sản phẩm</a></li>
-                                <li class="li_menu"><a href="./news.php">Tin tức</a></li>
-                                <li class="li_menu"><a href="./contact.php">Liên hệ</a></li>
-                            </ul>
-                        </section>
+                            <div class="pb-4 border-b border-black/5">
+                                <a href="./News_Section/hint.php"
+                                    class="text-sm font-medium leading-snug text-primary hover:text-secondary transition-colors block mb-1">
+                                    Gợi ý loại sáp vuốt tóc nam tốt nhất nên dùng thử một lần trong đời
+                                </a>
+                                <span class="text-[11px] text-secondary uppercase tracking-wider">29/09/2025</span>
+                            </div>
 
-                        <section class="wg-logo">
-                            <h4 class="title-menu">Liên hệ</h4>
-                            <ul class="contact">
-                                <li>
-                                    <span class="txt_content_child">
-                   <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span> 140B-Tổ 3, Ấp Xóm Chùa,Tỉnh Tây Ninh
-                                    </span>
-                                </li>
-                                <li class="sdt">
-                                    <span><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
-                                    <a href="tel:0338286525">0338286525</a>
-                                </li>
-                                <li class="sdt">
-                                    <span><i class="fa-solid fa-envelope"></i></span>
-                                    <a href="mailto:thanhloc29052006@gmail.com">thanhloc29052006@gmail.com</a>
-                                </li>
-                            </ul>
-                        </section>
+                            <div class="pb-4 border-b border-black/5">
+                                <a href="./News_Section/maintenance.php"
+                                    class="text-sm font-medium leading-snug text-primary hover:text-secondary transition-colors block mb-1">
+                                    Cách bảo quản sáp vuốt tóc để dùng lâu và hiệu quả
+                                </a>
+                                <span class="text-[11px] text-secondary uppercase tracking-wider">29/09/2025</span>
+                            </div>
+
+                            <div class="pb-4">
+                                <a href="./News_Section/distinguish.php"
+                                    class="text-sm font-medium leading-snug text-primary hover:text-secondary transition-colors block mb-1">
+                                    Cách phân biệt sáp vuốt tóc thật và giả
+                                </a>
+                                <span class="text-[11px] text-secondary uppercase tracking-wider">29/09/2025</span>
+                            </div>
+
+                        </div>
                     </div>
+
+                    <!-- Banner Sidebar 1 -->
+                    <div class="mb-6">
+                        <a href="#" class="block overflow-hidden group">
+                            <img loading="lazy" src="./assets/images/bray.png" alt="THE MAN"
+                                class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500 border border-black/5" />
+                        </a>
+                    </div>
+
+                    <!-- Banner Sidebar 2 -->
+                    <div class="mb-6">
+                        <a href="#" class="block overflow-hidden group">
+                            <img loading="lazy" src="./assets/images/ship.jpg" alt="THE MAN"
+                                class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500 border border-black/5" />
+                        </a>
+                    </div>
+
+                    <!-- CTA Widget -->
+                    <div class="bg-primary text-white p-6">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-white/60 mb-3">Ưu đãi</p>
+                        <h4 class="text-lg font-light mb-3 leading-tight">Đăng ký nhận tin, giảm ngay 10%</h4>
+                        <a href="./contact.php"
+                            class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest border-b border-white/50 pb-0.5 hover:border-white transition-colors">
+                            Liên hệ ngay
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </aside>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer bg-[#1a1c1c] text-white pt-12 mt-16 font-sans">
+        <div class="site-footer">
+            <div class="top-footer max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-white/10 pb-12">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 lg:grid-cols-5 gap-8">
+                    
+                    <div class="widget-ft">
+                        <h4 class="title-menu font-bold text-sm uppercase tracking-widest mb-6">
+                            <a role="button" class="flex justify-between items-center w-full md:cursor-auto" data-toggle="collapse" aria-expanded="false" data-target="#collapseListMenu01" aria-controls="collapseListMenu01">
+                                Thông tin <i class="fa fa-plus md:hidden text-white/50" aria-hidden="true"></i>
+                            </a>
+                        </h4>
+                        <div class="block" id="collapseListMenu01">
+                            <ul class="list-menu space-y-3">
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="./index.php">Trang chủ</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="./about.php">Về Quý Tộc 1800</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="./Product/product.php">Sản phẩm nổi bật</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="./news.php">Tin tức & Sự kiện</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="./contact.php">Liên hệ với chúng tôi</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="widget-ft">
+                        <h4 class="title-menu font-bold text-sm uppercase tracking-widest mb-6">
+                            <a role="button" class="flex justify-between items-center w-full md:cursor-auto" data-toggle="collapse" aria-expanded="false" data-target="#collapseListMenu02" aria-controls="collapseListMenu02">
+                                Hỗ trợ <i class="fa fa-plus md:hidden text-white/50" aria-hidden="true"></i>
+                            </a>
+                        </h4>
+                        <div class="block" id="collapseListMenu02">
+                            <ul class="list-menu space-y-3">
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Tìm kiếm</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="./contact.php">Góp ý, khiếu nại</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="./account/login.php">Đăng nhập tài khoản</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="./account/register.php">Đăng ký tài khoản</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="./cart.php">Giỏ hàng của bạn</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="widget-ft">
+                        <h4 class="title-menu font-bold text-sm uppercase tracking-widest mb-6">
+                            <a role="button" class="flex justify-between items-center w-full md:cursor-auto" data-toggle="collapse" aria-expanded="false" data-target="#collapseListMenu03" aria-controls="collapseListMenu03">
+                                Hướng dẫn <i class="fa fa-plus md:hidden text-white/50" aria-hidden="true"></i>
+                            </a>
+                        </h4>
+                        <div class="time_work block" id="collapseListMenu03">
+                            <ul class="list-menu space-y-3">
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Hướng dẫn mua hàng</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Hướng dẫn thanh toán</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Hướng dẫn giao nhận</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Điều khoản dịch vụ</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Câu hỏi thường gặp</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="widget-ft">
+                        <h4 class="title-menu font-bold text-sm uppercase tracking-widest mb-6">
+                            <a role="button" class="flex justify-between items-center w-full md:cursor-auto" data-toggle="collapse" aria-expanded="false" data-target="#collapseListMenu04" aria-controls="collapseListMenu04">
+                                Chính sách <i class="fa fa-plus md:hidden text-white/50" aria-hidden="true"></i>
+                            </a>
+                        </h4>
+                        <div class="time_work block" id="collapseListMenu04">
+                            <ul class="list-menu space-y-3">
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Chính sách bảo mật</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Chính sách vận chuyển</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Chính sách đổi trả</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Chính sách bảo hành</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Quy định sử dụng</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="wg-logo md:col-span-1">
+                        <h4 class="title-menu icon_none_first font-bold text-sm uppercase tracking-widest mb-6">
+                            <a>Liên hệ</a>
+                        </h4>
+                        <ul class="contact space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="txt_content_child flex gap-3">
+                                    <span class="mt-1 opacity-60"><i class="fa fa-map-marker" aria-hidden="true"></i></span>
+                                    <span class="text-sm text-white/70 leading-relaxed">Tầng 6 - Tòa nhà Ladeco - 266 Đội Cấn, Hà Nội</span>
+                                </span>
+                            </li>
+                            <li class="sdt flex items-center gap-3">
+                                <span class="opacity-60"><i class="fa fa-phone" aria-hidden="true"></i></span>
+                                <a class="text-sm text-white/70 hover:text-white transition-colors" href="tel:19006750">1900 6750</a>
+                            </li>
+                            <li class="sdt flex items-center gap-3">
+                                <span class="opacity-60"><i class="fa fa-envelope-o" aria-hidden="true"></i></span>
+                                <a class="text-sm text-white/70 hover:text-white transition-colors" href="mailto:support@sapo.vn"> support@sapo.vn</a>
+                            </li>					
+                        </ul>
+                    </div>
+
                 </div>
             </div>
 
-            <div class="mid-footer">
-                <div class="container">
-                    <div class="row">
-                        <div class="fot_copyright">
-                            <span class="wsp"><span>Cung cấp bởi <a href="javascript:;">Nhóm 7</a></span></span>
-                        </div>
-                        <nav class="fot_menu_copyright">
-                            <ul class="ul_menu_fot">
-                                <li><a href="./index.php" title="Trang chủ">Trang chủ</a></li>
-                                <li><a href="./about.php" title="Giới thiệu">Giới thiệu</a></li>
-                                <li><a href="./Product/product.php" title="Sản phẩm">Sản phẩm</a></li>
-                                <li><a href="./news.php" title="Tin tức">Tin tức</a></li>
-                                <li><a href="./contact.php" title="Liên hệ">Liên hệ</a></li>
-                            </ul>
-                        </nav>
-                        <div class="pay_footer">
-                            <ul class="follow_option">
-                                <li>
-                                    <a href="#"><img src="./assets/images/pay_1.webp" alt="Payment"></a>
-                                </li>
-                                <li>
-                                    <a href="#"><img src="./assets/images/pay_2.webp" alt="Payment"></a>
-                                </li>
-                                <li>
-                                    <a href="#"><img src="./assets/images/pay_3.webp" alt="Payment"></a>
-                                </li>
-                                <li>
-                                    <a href="#"><img src="./assets/images/pay_4.webp" alt="Payment"></a>
-                                </li>
-                                <li>
-                                    <a href="#"><img src="./assets/images/pay_5.webp" alt="Payment"></a>
-                                </li>
-                                <li>
-                                    <a href="#"><img src="./assets/images/pay_6.webp" alt="Payment"></a>
-                                </li>
-                                <li>
-                                    <a href="#"><img src="./assets/images/pay_7.webp" alt="Payment"></a>
-                                </li>
-                            </ul>
-                        </div>
-                        <a href="#" id="back-to-top" class="backtop" title="Lên đầu trang">
-                            <i class="fa-solid fa-angle-up" aria-hidden="true"></i>
-                        </a>
+            <div class="mid-footer max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative">
+                <div class="flex flex-col lg:flex-row justify-between items-center gap-6">
+                    <div class="fot_copyright">
+                        <span class="wsp text-sm text-white/50"><span class="mobile"><a class="hover:text-white" target="_blank" href="https://www.sapo.vn/thiet-ke-website-ban-hang.html?utm_source=themes&amp;utm_campaign=themes_footer_4032026&amp;utm_medium=referral&amp;utm_content=link_web_website_ban_hang">Website bán hàng</a> thiết kế bởi Sapo</span></span>
+                    </div>
+                    
+                    <div class="fot_menu_copyright hidden md:block">
+                        <ul class="ul_menu_fot flex flex-wrap gap-6 justify-center">
+                            <li><a class="text-sm text-white/50 hover:text-white transition-colors uppercase tracking-wider" href="./index.php" title="Trang chủ">Trang chủ</a></li>
+                            <li><a class="text-sm text-white/50 hover:text-white transition-colors uppercase tracking-wider" href="./about.php" title="Giới thiệu">Giới thiệu</a></li>
+                            <li><a class="text-sm text-white/50 hover:text-white transition-colors uppercase tracking-wider" href="./Product/product.php" title="Sản phẩm">Sản phẩm</a></li>
+                            <li><a class="text-sm text-white/50 hover:text-white transition-colors uppercase tracking-wider" href="./news.php" title="Tin tức">Tin tức</a></li>
+                            <li><a class="text-sm text-white/50 hover:text-white transition-colors uppercase tracking-wider" href="./contact.php" title="Liên hệ">Liên hệ</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="pay_footer">
+                        <ul class="follow_option flex flex-wrap gap-2 justify-center">
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_1.png?1773133712734" alt="Pay"></a></li>
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_2.png?1773133712734" alt="Pay"></a></li>
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_3.png?1773133712734" alt="Pay"></a></li>
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_4.png?1773133712734" alt="Pay"></a></li>
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_5.png?1773133712734" alt="Pay"></a></li>
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_6.png?1773133712734" alt="Pay"></a></li>
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_7.png?1773133712734" alt="Pay"></a></li>
+                        </ul>
                     </div>
                 </div>
+                
+                <a href="#" id="back-to-top" class="backtop absolute right-4 lg:right-8 top-8 w-10 h-10 bg-white/10 hover:bg-white text-white/80 hover:text-black flex items-center justify-center rounded-full transition-all" title="Lên đầu trang"><i class="fa fa-angle-up text-lg" aria-hidden="true"></i></a>
             </div>
         </div>
     </footer>
 
+    <?php if ($user): ?>
+        <script>
+            window.SERVER_AUTH_STATE = {
+                loggedIn: true,
+                user: {
+                    name: <?php echo json_encode($user['full_name'] ?? $user['name'] ?? ''); ?>,
+                    email: <?php echo json_encode($user['email'] ?? ''); ?>
+                }
+            };
+        </script>
+    <?php endif; ?>
+    <script>
+        window.SERVER_CART_COUNT = <?php echo (int) cart_count(); ?>;
+    </script>
     <script src="<?php echo h(asset_versioned_url('./assets/js/auth.js')); ?>"></script>
     <script src="./assets/js/auth.security.enforcer.js"></script>
     <script src="<?php echo h(asset_versioned_url('./assets/js/auth.modal.bridge.js')); ?>"></script>
-
-    <script src="./assets/js/products.seed.js"></script>
     <script src="<?php echo h(asset_versioned_url('./assets/js/store.js')); ?>"></script>
     <script src="<?php echo h(asset_versioned_url('./assets/js/ui.js')); ?>"></script>
 
-</body>
-
-</html>
-
-<!-- (Tùy chọn) CSS ngoài cho module reviews -->
-<link rel="preload" as="style" href="./assets/css/bpr-products-module.css">
-<link rel="stylesheet" href="./assets/css/bpr-products-module.css" />
-<div class="bizweb-product-reviews-module"></div>
-<script>
-    (function() {
-        function isMobile() {
-            return window.matchMedia("(max-width: 767.98px)").matches;
-        }
-
-        function setInitialState() {
-            document.querySelectorAll(".site-footer .widget-ft").forEach((box, i) => {
-                // Mặc định: đóng hết, riêng cột cuối "Liên hệ" mở sẵn (tuỳ bạn)
-                if (isMobile()) {
-                    if (box.querySelector(".title-menu")?.textContent.trim().toLowerCase().includes("liên hệ")) {
-                        box.classList.add("is-open");
-                    } else {
-                        box.classList.remove("is-open");
-                    }
-                } else {
-                    box.classList.add("is-open"); // PC luôn mở
-                }
+    <script>
+        (function () {
+            function updateCartBadge() {
+                const counts = document.querySelectorAll(".cart-count");
+                const count = window.SVUI?.getCartCount?.() || 0;
+                counts.forEach(el => el.textContent = count);
+            }
+            window.addEventListener("cart:changed", updateCartBadge);
+            window.addEventListener("storage", (e) => {
+                if (e.key && e.key.startsWith("sv_cart_user_")) updateCartBadge();
             });
-        }
-
-        // Toggle khi bấm tiêu đề (chỉ mobile)
-        function bindClick() {
-            document.querySelectorAll(".site-footer .widget-ft .title-menu").forEach(title => {
-                title.addEventListener("click", () => {
-                    if (!isMobile()) return; // PC không toggle
-                    const box = title.closest(".widget-ft");
-                    if (!box) return;
-                    box.classList.toggle("is-open");
-                });
-            });
-        }
-
-        // Khởi tạo
-        document.addEventListener("DOMContentLoaded", () => {
-            setInitialState();
-            bindClick();
-        });
-        // Đổi trạng thái khi resize giữa mobile/PC
-        window.addEventListener("resize", setInitialState);
-    })(window, document);
-</script>
-<script src="<?php echo h(asset_versioned_url('./assets/js/auth.js')); ?>"></script>
-<script src="<?php echo h(asset_versioned_url('./assets/js/auth.modal.bridge.js')); ?>"></script>
-
-<script src="<?php echo h(asset_versioned_url('./assets/js/products.seed.js')); ?>"></script>
-<script src="<?php echo h(asset_versioned_url('./assets/js/store.js')); ?>"></script>
-<script src="<?php echo h(asset_versioned_url('./assets/js/ui.js')); ?>"></script>
-    <script src="<?php echo h(asset_versioned_url('./assets/js/products.app.js')); ?>"></script>
-<!-- cuối body, sau các script khác -->
-<script src="<?php echo h(asset_versioned_url('./assets/js/auth.kick.guard.js')); ?>"></script>
-
+            setTimeout(updateCartBadge, 500);
+        })();
+    </script>
 </body>
 
 </html>
 
-</body>
-
-</html>

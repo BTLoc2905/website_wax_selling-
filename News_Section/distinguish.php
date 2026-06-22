@@ -120,129 +120,72 @@ $user = current_user();
   </style>
     <link rel="stylesheet" href="../assets/css/clean-styles.css" />
 </head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col">
+    <div class="grain-overlay"></div>
 
-<?php render_topbar(); ?>
+    <!-- TopNavBar -->
+    <nav class="w-full top-0 sticky z-40 bg-surface border-b border-tertiary-fixed" id="main-nav">
+        <div class="flex justify-between items-center px-margin-desktop py-[20px] max-w-max-width mx-auto">
+            <!-- Brand Logo -->
+            <a class="font-display-lg text-2xl tracking-tighter text-primary" href="../index.php">
+                <img src="../assets/images/logo.jpg" alt="Quý Tộc 1800 Logo" class="h-8 w-auto" />
+            </a>
+            <!-- Navigation Links -->
+            <div class="hidden md:flex gap-lg items-center">
+                <a class="font-label-md text-label-md uppercase tracking-widest text-secondary hover:text-primary pb-2 transition-all"
+                    href="../index.php">TRANG CHỦ</a>
+                <a class="font-label-md text-label-md uppercase tracking-widest text-secondary hover:text-primary pb-2 transition-all"
+                    href="../Product/product.php">SẢN PHẨM</a>
+                <a class="font-label-md text-label-md uppercase tracking-widest text-secondary hover:text-primary pb-2 transition-all"
+                    href="../about.php">GIỚI THIỆU</a>
+                <a class="font-label-md text-label-md uppercase tracking-widest text-primary border-b-2 border-primary pb-2 transition-all"
+                    href="../news.php">TIN TỨC</a>
+                <a class="font-label-md text-label-md uppercase tracking-widest text-secondary hover:text-primary pb-2 transition-all"
+                    href="../contact.php">LIÊN HỆ</a>
+            </div>
+            <!-- Trailing Actions -->
+            <div class="flex items-center gap-md">
+                <form action="../Product/product.php" method="get" class="relative hidden sm:block">
+                    <input name="q"
+                        class="w-[250px] bg-transparent border-b border-outline-variant focus:border-primary focus:ring-0 text-sm py-1 pr-8 placeholder:text-secondary-fixed-dim font-label-sm"
+                        placeholder="Tìm kiếm..." type="text" />
+                    <button type="submit" class="absolute right-0 top-1/2 -translate-y-1/2 text-secondary text-lg">
+                        <span class="material-symbols-outlined">search</span>
+                    </button>
+                </form>
+                <a href="../cart.php" class="relative hover:opacity-70 transition-opacity">
+                    <span class="material-symbols-outlined text-primary">shopping_cart</span>
+                    <span
+                        class="absolute -top-2 -right-2 bg-primary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center cart-count">0</span>
+                </a>
+                <?php if ($user): ?>
+                    <a href="../account/profile.php" class="hover:opacity-70 transition-opacity flex items-center gap-1">
+                        <span class="material-symbols-outlined text-primary">account_circle</span>
+                        <span class="hidden lg:inline text-xs font-label-sm"><?php echo h($user['full_name']); ?></span>
+                    </a>
+                <?php else: ?>
+                    <a href="../account/login.php" class="hover:opacity-70 transition-opacity">
+                        <span class="material-symbols-outlined text-primary">login</span>
+                    </a>
+                <?php endif; ?>
+                <button class="md:hidden">
+                    <span class="material-symbols-outlined text-primary">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
 
-<header class="mid-header">
-  <div class="container">
-    <div class="header-main">
-      <div class="header-left">
-        <!-- Chặn autofill & gõ dấu ok -->
-        <form action="../Product/product.php" method="get" class="search-bar" autocomplete="off">
-          <input type="text" name="query" placeholder="Tìm kiếm"
-                 autocomplete="off" autocapitalize="off" autocorrect="off"
-                 spellcheck="false" inputmode="search" />
-          <button type="submit" aria-label="Tìm kiếm">
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </button>
-        </form>
-      </div>
-
-      <div class="header-center">
-        <a href="../index.php" class="logo">
-          <img src="../assets/images/logo.jpg" alt="GENTLEMAN">
-        </a>
-      </div>
-
-      <div class="header-right">
-        <a href="../cart.php" class="cart-link">
-          <i class="fa-solid fa-cart-shopping"></i>
-          GIỎ HÀNG (<span class="cart-count">0</span>)
-        </a>
-      </div>
-    </div>
-  </div>
-</header>
-
-<nav class="main-nav">
-  <ul>
-    <li><a href="../index.php">TRANG CHỦ</a></li>
-    <li><a href="../about.php">GIỚI THIỆU</a></li>
-    <li><a href="../Product/product.php" class="js-products-url">SẢN PHẨM</a></li>
-    <li><a href="../news.php">TIN TỨC</a></li>
-    <li><a href="../contact.php">LIÊN HỆ</a></li>
-  </ul>
-</nav>
-
-<script>
-(function (w, d) {
-  // Lấy URL trang sản phẩm từ menu (ưu tiên .js-products-url)
-  function getProductsURL() {
-    var a = d.querySelector('nav.main-nav a.js-products-url')
-          || d.querySelector('nav.main-nav a[href*="/Product"]');
-    return (a && a.getAttribute('href')) ? a.getAttribute('href') : '../Product/product.php';
-  }
-
-  var form = d.querySelector('.search-bar');
-  if (!form) return;
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-
-    var input = form.querySelector('input[name="query"], input[name="q"]');
-    var q = (input && input.value || '').trim().replace(/\s+/g, ' ');
-    var raw = getProductsURL();
-
-    // Dùng URL để không bị nhân đôi ?q= và giữ các param khác nếu có
-    var url = new URL(raw, w.location.href);
-    if (q) url.searchParams.set('q', q); else url.searchParams.delete('q');
-
-    // Điều hướng sang trang sản phẩm với ?q=
-    w.location.href = url.pathname + (url.search ? url.search : '');
-  }, { passive: false });
-})(window, document);
-</script>
-
-<script>
-(function (w, d) {
-  // gọi sau khi auth sẵn sàng
-  function makeWelcomeClickable() {
-    // ưu tiên phần tử của header mới
-    var el = d.querySelector('.welcome-user');
-    if (el) {
-      // đã là <a>, đảm bảo đúng href
-      el.setAttribute('href', '../account/profile.php');
-      return;
-    }
-
-    // các trường hợp site cũ: #welcomeName, [data-welcome-name], .js-welcome-name
-    var target = d.querySelector('#welcomeName, [data-welcome-name], .js-welcome-name');
-    if (!target) return;
-
-    // nếu chưa phải <a>, bọc lại thành <a>
-    if (target.tagName !== 'A') {
-      var a = d.createElement('a');
-      a.href = '../account/profile.php';
-      a.className = 'welcome-link';
-      while (target.firstChild) a.appendChild(target.firstChild);
-      target.appendChild(a);
-    } else {
-      target.setAttribute('href', '../account/profile.php');
-    }
-  }
-
-  d.addEventListener('auth:ready', makeWelcomeClickable);
-  if (w.AUTH && w.AUTH.ready) makeWelcomeClickable();
-})(window, document);
-</script>
-
-<!-- BREADCRUMB 3 CẤP -->
-<section class="bread-crumb">
-  <div class="container">
-    <ul class="breadcrumb">
-      <li class="home">
-        <a href="../index.php"><span>Trang chủ</span></a>
-        <span class="mr_lr">&nbsp;<i class="fa fa-angle-right"></i>&nbsp;</span>
-      </li>
-      <li>
-        <a href="../news.php"><span>Tin tức</span></a>
-        <span class="mr_lr">&nbsp;<i class="fa fa-angle-right"></i>&nbsp;</span>
-      </li>
-      <li><strong><span>Cách phân biệt sáp vuốt tóc thật và giả</span></strong></li>
-    </ul>
-  </div>
-</section>
-
+    <main class="flex-1">
+        <!-- Breadcrumb -->
+        <section class="max-w-max-width mx-auto px-margin-desktop py-4 border-b border-black/5">
+            <div class="flex items-center gap-2 text-[11px] font-label-sm uppercase tracking-widest text-secondary">
+                <a href="../index.php" class="hover:text-primary transition-colors">Trang chủ</a>
+                <span class="material-symbols-outlined text-sm">chevron_right</span>
+                <a href="../news.php" class="hover:text-primary transition-colors">Tin tức</a>
+                <span class="material-symbols-outlined text-sm">chevron_right</span>
+                <span class="text-primary">Cách phân biệt sáp vuốt tóc thật và giả</span>
+            </div>
+        </section>
 <!-- LAYOUT 30/70 -->
 <div class="container mt-5 px-3 px-md-4 px-lg-5">
   <div class="row">
@@ -427,112 +370,143 @@ $user = current_user();
   </div>
 </div>
 
-<footer class="footer">
-  <div class="site-footer">
-    <div class="top-footer">
-      <div class="container">
-        <div class="row">
-          <section class="widget-ft">
-            <h4 class="title-menu">Thông tin</h4>
-            <ul class="list-menu">
-              <li class="li_menu"><a href="../index.php">Trang chủ</a></li>
-              <li class="li_menu"><a href="../about.php">Giới thiệu</a></li>
-              <li class="li_menu"><a href="../Product/product.php">Sản phẩm</a></li>
-              <li class="li_menu"><a href="../news.php">Tin tức</a></li>
-              <li class="li_menu"><a href="../contact.php">Liên hệ</a></li>
-            </ul>
-          </section>
+    </main>
 
-          <section class="widget-ft">
-            <h4 class="title-menu">Hỗ trợ</h4>
-            <ul class="list-menu">
-              <li class="li_menu"><a href="../index.php">Trang chủ</a></li>
-              <li class="li_menu"><a href="../about.php">Giới thiệu</a></li>
-              <li class="li_menu"><a href="../Product/product.php">Sản phẩm</a></li>
-              <li class="li_menu"><a href="../news.php">Tin tức</a></li>
-              <li class="li_menu"><a href="../contact.php">Liên hệ</a></li>
-            </ul>
-          </section>
+    <!-- Footer -->
+        </main>
 
-          <section class="widget-ft">
-            <h4 class="title-menu">Hướng dẫn</h4>
-            <ul class="list-menu">
-              <li class="li_menu"><a href="../index.php">Trang chủ</a></li>
-              <li class="li_menu"><a href="../about.php">Giới thiệu</a></li>
-              <li class="li_menu"><a href="../Product/product.php">Sản phẩm</a></li>
-              <li class="li_menu"><a href="../news.php">Tin tức</a></li>
-              <li class="li_menu"><a href="../contact.php">Liên hệ</a></li>
-            </ul>
-          </section>
+    <!-- Footer -->
+    <footer class="footer bg-[#1a1c1c] text-white pt-12 mt-16 font-sans">
+        <div class="site-footer">
+            <div class="top-footer max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-white/10 pb-12">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 lg:grid-cols-5 gap-8">
+                    
+                    <div class="widget-ft">
+                        <h4 class="title-menu font-bold text-sm uppercase tracking-widest mb-6">
+                            <a role="button" class="flex justify-between items-center w-full md:cursor-auto" data-toggle="collapse" aria-expanded="false" data-target="#collapseListMenu01" aria-controls="collapseListMenu01">
+                                Thông tin <i class="fa fa-plus md:hidden text-white/50" aria-hidden="true"></i>
+                            </a>
+                        </h4>
+                        <div class="block" id="collapseListMenu01">
+                            <ul class="list-menu space-y-3">
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="../index.php">Trang chủ</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="../about.php">Về Quý Tộc 1800</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="../Product/product.php">Sản phẩm nổi bật</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="../news.php">Tin tức & Sự kiện</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="../contact.php">Liên hệ với chúng tôi</a></li>
+                            </ul>
+                        </div>
+                    </div>
 
-          <section class="widget-ft">
-            <h4 class="title-menu">Chính sách</h4>
-            <ul class="list-menu">
-              <li class="li_menu"><a href="../index.php">Trang chủ</a></li>
-              <li class="li_menu"><a href="../about.php">Giới thiệu</a></li>
-              <li class="li_menu"><a href="../Product/product.php">Sản phẩm</a></li>
-              <li class="li_menu"><a href="../news.php">Tin tức</a></li>
-              <li class="li_menu"><a href="../contact.php">Liên hệ</a></li>
-            </ul>
-          </section>
+                    <div class="widget-ft">
+                        <h4 class="title-menu font-bold text-sm uppercase tracking-widest mb-6">
+                            <a role="button" class="flex justify-between items-center w-full md:cursor-auto" data-toggle="collapse" aria-expanded="false" data-target="#collapseListMenu02" aria-controls="collapseListMenu02">
+                                Hỗ trợ <i class="fa fa-plus md:hidden text-white/50" aria-hidden="true"></i>
+                            </a>
+                        </h4>
+                        <div class="block" id="collapseListMenu02">
+                            <ul class="list-menu space-y-3">
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Tìm kiếm</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="../contact.php">Góp ý, khiếu nại</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="../account/login.php">Đăng nhập tài khoản</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="../account/register.php">Đăng ký tài khoản</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="../cart.php">Giỏ hàng của bạn</a></li>
+                            </ul>
+                        </div>
+                    </div>
 
-          <section class="wg-logo">
-            <h4 class="title-menu">Liên hệ</h4>
-            <ul class="contact">
-              <li>
-                <span class="txt_content_child">
-                  <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
-                  140B-Tổ 3, Ấp Xóm Chùa,Tỉnh Tây Ninh
-                </span>
-              </li>
-              <li class="sdt">
-                <span><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
-                <a href="tel:0338286525">0338286525</a>
-              </li>
-              <li class="sdt">
-                <span><i class="fa-solid fa-envelope"></i></span>
-                <a href="mailto:thanhloc29052006@gmail.com">thanhloc29052006@gmail.com</a>
-              </li>
-            </ul>
-          </section>
+                    <div class="widget-ft">
+                        <h4 class="title-menu font-bold text-sm uppercase tracking-widest mb-6">
+                            <a role="button" class="flex justify-between items-center w-full md:cursor-auto" data-toggle="collapse" aria-expanded="false" data-target="#collapseListMenu03" aria-controls="collapseListMenu03">
+                                Hướng dẫn <i class="fa fa-plus md:hidden text-white/50" aria-hidden="true"></i>
+                            </a>
+                        </h4>
+                        <div class="time_work block" id="collapseListMenu03">
+                            <ul class="list-menu space-y-3">
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Hướng dẫn mua hàng</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Hướng dẫn thanh toán</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Hướng dẫn giao nhận</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Điều khoản dịch vụ</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Câu hỏi thường gặp</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="widget-ft">
+                        <h4 class="title-menu font-bold text-sm uppercase tracking-widest mb-6">
+                            <a role="button" class="flex justify-between items-center w-full md:cursor-auto" data-toggle="collapse" aria-expanded="false" data-target="#collapseListMenu04" aria-controls="collapseListMenu04">
+                                Chính sách <i class="fa fa-plus md:hidden text-white/50" aria-hidden="true"></i>
+                            </a>
+                        </h4>
+                        <div class="time_work block" id="collapseListMenu04">
+                            <ul class="list-menu space-y-3">
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Chính sách bảo mật</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Chính sách vận chuyển</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Chính sách đổi trả</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Chính sách bảo hành</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Quy định sử dụng</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="wg-logo md:col-span-1">
+                        <h4 class="title-menu icon_none_first font-bold text-sm uppercase tracking-widest mb-6">
+                            <a>Liên hệ</a>
+                        </h4>
+                        <ul class="contact space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="txt_content_child flex gap-3">
+                                    <span class="mt-1 opacity-60"><i class="fa fa-map-marker" aria-hidden="true"></i></span>
+                                    <span class="text-sm text-white/70 leading-relaxed">Tầng 6 - Tòa nhà Ladeco - 266 Đội Cấn, Hà Nội</span>
+                                </span>
+                            </li>
+                            <li class="sdt flex items-center gap-3">
+                                <span class="opacity-60"><i class="fa fa-phone" aria-hidden="true"></i></span>
+                                <a class="text-sm text-white/70 hover:text-white transition-colors" href="tel:19006750">1900 6750</a>
+                            </li>
+                            <li class="sdt flex items-center gap-3">
+                                <span class="opacity-60"><i class="fa fa-envelope-o" aria-hidden="true"></i></span>
+                                <a class="text-sm text-white/70 hover:text-white transition-colors" href="mailto:support@sapo.vn"> support@sapo.vn</a>
+                            </li>					
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="mid-footer max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative">
+                <div class="flex flex-col lg:flex-row justify-between items-center gap-6">
+                    <div class="fot_copyright">
+                        <span class="wsp text-sm text-white/50"><span class="mobile"><a class="hover:text-white" target="_blank" href="https://www.sapo.vn/thiet-ke-website-ban-hang.html?utm_source=themes&amp;utm_campaign=themes_footer_4032026&amp;utm_medium=referral&amp;utm_content=link_web_website_ban_hang">Website bán hàng</a> thiết kế bởi Sapo</span></span>
+                    </div>
+                    
+                    <div class="fot_menu_copyright hidden md:block">
+                        <ul class="ul_menu_fot flex flex-wrap gap-6 justify-center">
+                            <li><a class="text-sm text-white/50 hover:text-white transition-colors uppercase tracking-wider" href="../index.php" title="Trang chủ">Trang chủ</a></li>
+                            <li><a class="text-sm text-white/50 hover:text-white transition-colors uppercase tracking-wider" href="../about.php" title="Giới thiệu">Giới thiệu</a></li>
+                            <li><a class="text-sm text-white/50 hover:text-white transition-colors uppercase tracking-wider" href="../Product/product.php" title="Sản phẩm">Sản phẩm</a></li>
+                            <li><a class="text-sm text-white/50 hover:text-white transition-colors uppercase tracking-wider" href="../news.php" title="Tin tức">Tin tức</a></li>
+                            <li><a class="text-sm text-white/50 hover:text-white transition-colors uppercase tracking-wider" href="../contact.php" title="Liên hệ">Liên hệ</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="pay_footer">
+                        <ul class="follow_option flex flex-wrap gap-2 justify-center">
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_1.png?1773133712734" alt="Pay"></a></li>
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_2.png?1773133712734" alt="Pay"></a></li>
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_3.png?1773133712734" alt="Pay"></a></li>
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_4.png?1773133712734" alt="Pay"></a></li>
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_5.png?1773133712734" alt="Pay"></a></li>
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_6.png?1773133712734" alt="Pay"></a></li>
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_7.png?1773133712734" alt="Pay"></a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <a href="#" id="back-to-top" class="backtop absolute right-4 lg:right-8 top-8 w-10 h-10 bg-white/10 hover:bg-white text-white/80 hover:text-black flex items-center justify-center rounded-full transition-all" title="Lên đầu trang"><i class="fa fa-angle-up text-lg" aria-hidden="true"></i></a>
+            </div>
         </div>
-      </div>
-    </div>
-
-    <div class="mid-footer">
-      <div class="container">
-        <div class="row">
-          <div class="fot_copyright">
-            <span class="wsp"><span>Cung cấp bởi <a href="javascript:;">Nhóm 7</a></span></span>
-          </div>
-          <nav class="fot_menu_copyright">
-            <ul class="ul_menu_fot">
-              <li><a href="../index.php" title="Trang chủ">Trang chủ</a></li>
-              <li><a href="../about.php" title="Giới thiệu">Giới thiệu</a></li>
-              <li><a href="../Product/product.php" title="Sản phẩm">Sản phẩm</a></li>
-              <li><a href="../news.php" title="Tin tức">Tin tức</a></li>
-              <li><a href="../contact.php" title="Liên hệ">Liên hệ</a></li>
-            </ul>
-          </nav>
-          <div class="pay_footer">
-            <ul class="follow_option">
-              <li><a href="#"><img src="../assets/images/pay_1.webp" alt="Payment"></a></li>
-              <li><a href="#"><img src="../assets/images/pay_2.webp" alt="Payment"></a></li>
-              <li><a href="#"><img src="../assets/images/pay_3.webp" alt="Payment"></a></li>
-              <li><a href="#"><img src="../assets/images/pay_4.webp" alt="Payment"></a></li>
-              <li><a href="#"><img src="../assets/images/pay_5.webp" alt="Payment"></a></li>
-              <li><a href="#"><img src="../assets/images/pay_6.webp" alt="Payment"></a></li>
-              <li><a href="#"><img src="../assets/images/pay_7.webp" alt="Payment"></a></li>
-            </ul>
-          </div>
-          <a href="#" id="back-to-top" class="backtop" title="Lên đầu trang">
-            <i class="fa-solid fa-angle-up" aria-hidden="true"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</footer>
+    </footer>
 
 <script src="../assets/js/auth.js"></script>
 <script src="../assets/js/auth.modal.bridge.js"></script>
@@ -541,6 +515,8 @@ $user = current_user();
 <script src="../assets/js/store.js"></script>
 <script src="../assets/js/ui.js"></script>
 <script src="../assets/js/products.app.js"></script>
+
+
 <script>
   // popup chia sẻ dạng desktop
   function winOpen(url){
@@ -561,5 +537,4 @@ $user = current_user();
 <script src="../assets/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
 </body>
 </html>
-
 

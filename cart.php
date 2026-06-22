@@ -100,16 +100,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     continue;
                 }
                 if ($qty < 1) {
-                    // Nếu qty < 1, xóa sản phẩm khỏi giỏ
                     cart_remove_item($id);
                     continue;
                 }
                 if ($qty > $stock) {
-                    // Không update nếu vượt tồn kho, giữ giỏ cũ
                     addCartNotice('Sản phẩm chỉ còn ' . $stock . '. Không cập nhật số lượng.');
                     continue;
                 }
-                // Qty hợp lệ: 1 <= qty <= stock
                 cart_update_item($id, $qty);
             }
         }
@@ -249,612 +246,675 @@ if ($user && !empty($user['id'])) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="vi">
+<html class="light" lang="vi">
+
+<head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Giỏ hàng</title>
-    <link rel="stylesheet" href="./bootstrap-4.6.2-dist/css/bootstrap.css" crossorigin="anonymous" />
-    <link rel="stylesheet" href="./fontawesome-free-6.7.2-web/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="./assets/css/normalize.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    <!-- Site CSS -->
-    <link rel="stylesheet" href="./assets/css/base.css" />
-    <link rel="stylesheet" href="<?php echo h(asset_versioned_url('./assets/css/style.css')); ?>" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Giỏ Hàng | QUÝ TỘC 1800</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./fontawesome-free-6.7.2-web/css/all.min.css" />
     <style>
-      body { margin: 0; background: #f8fafc; font-family: system-ui,Segoe UI,Roboto,Arial,sans-serif; }
-      .cart-container { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
-      .topbar { background: #fff; border-bottom: 1px solid #eee; padding: 10px 0; }
-      .topbar .container { display: flex; align-items: center; justify-content: flex-end; }
-      .topbar-right { margin-left: auto; display: flex; gap: 12px; }
-      .topbar-right a { margin-left: 10px; padding: 5px 12px; font-size: 13px; border-radius: 4px; transition: .3s; text-decoration: none; }
-      .btn-outline { border: 1px solid #333; color: #333; background: #fff; }
-      .btn-outline:hover { background: #333; color: #fff; }
-      .btn-primary, .btn-logout { background: #333 !important; color: #fff !important; border: 1px solid #333 !important; border-radius: 4px !important; padding: 5px 12px !important; font-size: 13px !important; transition: .3s !important; display: inline-block !important; }
-      .btn-primary:hover, .btn-logout:hover { background: #555 !important; }
-      .cart-summary { background: #fff; padding: 20px; border-radius: 18px; border: 1px solid #e5e7eb; }
-      .cart-table img { width: 80px; height: 80px; object-fit: cover; border-radius: 12px; }
-      .table td { vertical-align: middle; }
-      .cart-qty-cell { text-align: center; vertical-align: middle; padding: 0.75rem; }
-      .cart-qty-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
-      .cart-qty-input { width: 84px; height: 40px; text-align: center; border: 1px solid #d9dee7; border-radius: 12px; padding: 0.25rem 0.5rem; box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06); }
-      .cart-qty-input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
-      .cart-stock-note { font-size: 12px; color: #64748b; line-height: 1.3; }
-      .cart-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-start; align-items: center; }
-      .cart-actions .btn { min-width: 180px; }
-      .cart-grid { display: grid; grid-template-columns: 1.7fr 0.9fr; gap: 24px; align-items: flex-start; }
-      .cart-main { display: flex; flex-direction: column; gap: 18px; }
-      .cart-aside { position: sticky; top: 24px; align-self: start; }
-      .cart-table { border: none; border-radius: 24px; overflow: hidden; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08); }
-      .cart-table thead { background: #f8fafc; }
-      .cart-table th, .cart-table td { border: none; padding: 18px 16px; }
-      .cart-table th { white-space: nowrap; }
-      .cart-table tbody tr { border-bottom: 1px solid #eceff3; }
-      .cart-table tbody tr:last-child { border-bottom: none; }
-      .cart-table img { width: 96px; height: 96px; border-radius: 18px; object-fit: cover; background: #f8fafc; }
-      .cart-product { display: flex; gap: 16px; align-items: center; }
-      .cart-product-image { display: inline-flex; width: 96px; height: 96px; border-radius: 20px; overflow: hidden; flex-shrink: 0; background: #f8fafc; box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08); }
-      .cart-product-image img { width: 100%; height: 100%; object-fit: cover; }
-      .cart-product-info { display: flex; flex-direction: column; gap: 6px; }
-      .cart-product-title { margin: 0; font-size: 16px; line-height: 1.35; font-weight: 700; }
-      .cart-product-title a { color: #111827; text-decoration: none; transition: color 0.2s ease; }
-      .cart-product-title a:hover { color: #2563eb; }
-      .cart-product-meta { font-size: 13px; color: #64748b; line-height: 1.5; }
-      .cart-product-meta span { display: inline-block; margin-right: 10px; }
-      .cart-table .text-muted { color: #6b7280; }
-      .cart-summary { background: #fff; padding: 26px; border-radius: 24px; border: 1px solid #e5e7eb; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06); }
-      .cart-summary h3 { font-size: 18px; margin-bottom: 18px; }
-      .cart-summary .summary-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
-      .cart-summary .summary-row:last-child { border-bottom: none; }
-      .cart-summary .summary-row.total { font-size: 18px; font-weight: 700; color: #111827; padding-top: 18px; }
-      .cart-summary .summary-note { font-size: 13px; color: #475569; margin-top: 16px; }
-      .cart-summary .btn-checkout { width: 100%; }
-      .cart-summary .btn-clear { width: 100%; }
-      .cart-title-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-      .cart-title-bar h1 { margin: 0; }
-      @media (max-width: 991.98px) { .cart-grid { grid-template-columns: 1fr; } .cart-aside { position: static; } }
-      @media (max-width: 767.98px) { .cart-actions { width: 100%; flex-direction: column; } .cart-actions .btn { width: 100%; min-width: auto; } }
-      .order-history-section { margin-top: 40px; }
-      .order-preview-card { border: 1px solid #e5e7eb; border-radius: 18px; background: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03); }
-      .order-preview-card .card-header { padding: 18px 22px; border-bottom: 1px solid #f1f5f9; background: #fafbfc; }
-      .order-preview-card .card-body { padding: 18px 22px; }
-      .order-preview-card .order-meta { gap: 16px; display: flex; flex-wrap: wrap; align-items: center; }
-      .order-preview-card .order-meta .badge { font-size: 0.75rem; padding: 0.55em 0.8em; }
-      .order-preview-card .order-product-list th,
-      .order-preview-card .order-product-list td { vertical-align: middle; }
-      .order-preview-empty { padding: 22px; }
+        :root { --soft-cream: #FDFBF7; }
+        body { background-color: var(--soft-cream); font-family: 'Inter', sans-serif; color: #1a1c1c; }
+        .font-sans { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        html { scroll-behavior: smooth; }
+        .grain-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; opacity: 0.03; background-image: url("https://www.transparenttextures.com/patterns/paper.png"); }
     </style>
-</head>
-<body>
-    <?php render_topbar(); ?>
-
-  <header class="mid-header">
-    <div class="container">
-      <div class="header-main">
-        <div class="header-left">
-          <form action="./Product/product.php" method="get" class="search-bar" autocomplete="off">
-            <input type="text" name="query" placeholder="Tìm kiếm" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="search" />
-            <button type="submit" aria-label="Tìm kiếm"><i class="fa-solid fa-magnifying-glass"></i></button>
-          </form>
-        </div>
-        <div class="header-center">
-          <a href="./index.php" class="logo"><img src="./assets/images/logo.jpg" alt="GENTLEMAN" /></a>
-        </div>
-        <div class="header-right">
-          <a href="./cart.php" class="cart-link"><i class="fa-solid fa-cart-shopping"></i> GIỎ HÀNG (<span class="cart-count"><?php echo cart_count(); ?></span>)</a>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <nav class="main-nav">
-    <ul>
-      <li><a href="./index.php">TRANG CHỦ</a></li>
-      <li><a href="./about.php">GIỚI THIỆU</a></li>
-      <li><a href="./Product/product.php" class="js-products-url">SẢN PHẨM</a></li>
-      <li><a href="./news.php">TIN TỨC</a></li>
-      <li><a href="./contact.php">LIÊN HỆ</a></li>
-    </ul>
-  </nav>
-
-  <script>
-    (function (w, d) {
-      function getProductsURL() {
-        var a = d.querySelector('nav.main-nav a.js-products-url') || d.querySelector('nav.main-nav a[href*="product"]');
-        return a && a.getAttribute('href') ? a.getAttribute('href') : './Product/product.php';
-      }
-      var form = d.querySelector('.search-bar');
-      if (!form) return;
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var input = form.querySelector('input[name="query"], input[name="q"]');
-        var q = (input && input.value || '').trim().replace(/\s+/g, ' ');
-        var raw = getProductsURL();
-        var url = new URL(raw, w.location.href);
-        if (q) url.searchParams.set('q', q); else url.searchParams.delete('q');
-        w.location.href = url.pathname + (url.search ? url.search : '');
-      }, { passive: false });
-    })(window, document);
-  </script>
-
-  <main class="cart-container">
-    <div class="d-flex justify-content-between align-items-center mb-4 flex-column flex-md-row gap-3">
-      <div>
-        <h1 class="h3">Giỏ hàng</h1>
-        <p class="text-muted mb-0">Kiểm tra số lượng và tiến hành thanh toán.</p>
-      </div>
-      <div><a href="./Product/product.php" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left me-2"></i>Tiếp tục mua sắm</a></div>
-    </div>
-    <!-- Disable cart_messages display on cart page -->
-    <?php /* if (!empty($_SESSION['cart_messages']) && is_array($_SESSION['cart_messages'])): ?>
-      <?php foreach ($_SESSION['cart_messages'] as $message): ?>
-        <div class="alert alert-warning"><?php echo h($message); ?></div>
-      <?php endforeach; ?>
-      <?php unset($_SESSION['cart_messages']); ?>
-    <?php endif; */ ?>
-
-    <?php if ($user): ?>
-      <div class="alert alert-info mb-3 inline-clean-3" id="userInfo">
-        <i class="fas fa-user"></i> Giỏ hàng của:
-        <strong id="userName"><?php echo h($user['full_name'] ?? $user['name'] ?? 'Khách'); ?></strong>
-        (<span id="userEmail"><?php echo h($user['email'] ?? ''); ?></span>)
-      </div>
-    <?php else: ?>
-      <div class="alert alert-warning mb-3">Bạn chưa đăng nhập. <a href="<?php echo h(app_rel_url('account/login.php') . '?redirect=' . urlencode(app_url('cart.php'))); ?>">Đăng nhập</a> để thanh toán nhanh hơn.</div>
-    <?php endif; ?>
-
-    <?php if (empty($items)): ?>
-      <div class="alert alert-warning">Giỏ hàng trống. Bạn có thể thêm sản phẩm từ <a href="./Product/product.php">trang sản phẩm</a>.</div>
-    <?php else: ?>
-      <div class="cart-grid">
-        <div class="cart-main">
-          <form method="post" action="cart.php?action=update">
-            <div class="table-responsive mb-4">
-              <table class="table cart-table bg-white">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Sản phẩm</th>
-                    <th class="text-center">Đơn giá</th>
-                    <th class="text-center">Số lượng</th>
-                    <th class="text-end">Thành&nbsp;tiền</th>
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <?php foreach ($items as $item): ?>
-                    <tr class="cart-item-row" data-item-id="<?php echo h($item['id']); ?>" data-price="<?php echo (float)$item['sale_price']; ?>" data-stock="<?php echo (int)$item['quantity']; ?>">
-                      <td>
-                        <div class="cart-product">
-                          <a href="./Product/pages/product_detail.php?id=<?php echo h($item['id']); ?>" class="cart-product-image">
-                            <img src="<?php echo h(normalizeAssetUrl($item['image'] ?: 'assets/images/product/sample1.jpg')); ?>" alt="<?php echo h($item['name']); ?>" />
-                          </a>
-                          <div class="cart-product-info">
-                            <h3 class="cart-product-title"><a href="./Product/pages/product_detail.php?id=<?php echo h($item['id']); ?>"><?php echo h($item['name']); ?></a></h3>
-                            <div class="cart-product-meta">
-                              <span>Mã: <?php echo h($item['sku']); ?></span>
-                              <span><?php echo h($item['category_name']); ?></span>
-                            </div>
-                          </div>
-                        </div>
-                      </td>
-                      <td class="text-center align-middle"><?php echo number_format($item['sale_price'], 0, ',', '.'); ?>₫</td>
-                      <td class="text-center align-middle cart-qty-cell">
-                        <div class="cart-qty-box">
-                          <input type="number" name="qty[<?php echo h($item['id']); ?>]" min="1" max="<?php echo (int)$item['quantity']; ?>" value="<?php echo max(1, min((int)$item['cart_quantity'], (int)$item['quantity'])); ?>" class="cart-qty-input" data-item-id="<?php echo h($item['id']); ?>" />
-                          <div class="cart-stock-note">Còn <?php echo (int)$item['quantity']; ?> sản phẩm</div>
-                          <div class="text-danger small cart-qty-error" style="display:none;"></div>
-                        </div>
-                      </td>
-                      <td class="text-end align-middle fw-bold cart-line-total" data-item-id="<?php echo h($item['id']); ?>"><?php echo number_format($item['line_total'], 0, ',', '.'); ?>₫</td>
-                      <td class="text-center align-middle"><a href="cart.php?action=remove&id=<?php echo h($item['id']); ?>" class="btn btn-outline-danger btn-sm">Xóa</a></td>
-                    </tr>
-                  <?php endforeach; ?>
-                </tbody>
-              </table>
-            </div>
-            <div class="cart-actions mb-4">
-              <a href="cart.php?action=clear" class="btn btn-outline-danger" onclick="return confirm('Xóa toàn bộ giỏ hàng?');">Xóa giỏ hàng</a>
-              <button type="submit" class="btn btn-secondary">Cập nhật giỏ hàng</button>
-            </div>
-          </form>
-        </div>
-
-        <aside class="cart-aside">
-          <div class="cart-summary">
-            <h3>Tóm tắt đơn hàng</h3>
-            <div class="summary-row">
-              <div class="text-muted">Tổng số sản phẩm:</div>
-              <div class="fw-bold"><span id="cart-total-count"><?php echo cart_count(); ?></span></div>
-            </div>
-            <div class="summary-row total">
-              <div class="text-muted">Tổng tạm tính:</div>
-              <div class="fw-bold"><span id="cart-total-amount"><?php echo number_format($total, 0, ',', '.'); ?></span>₫</div>
-            </div>
-            <?php if (!$user): ?>
-              <div class="alert alert-info mb-3">Bạn cần <a href="<?php echo h(app_rel_url('account/login.php') . '?redirect=' . urlencode(app_url('cart.php'))); ?>">đăng nhập</a> để thanh toán.</div>
-            <?php endif; ?>
-            <div class="d-grid gap-3">
-              <a href="checkout.php" class="btn btn-success btn-checkout">Tiến hành thanh toán</a>
-              <a href="./Product/product.php" class="btn btn-outline-secondary btn-clear">Thêm sản phẩm</a>
-            </div>
-            <p class="summary-note">Bạn có thể điều chỉnh số lượng sản phẩm, sau đó bấm Cập nhật giỏ hàng để lưu thay đổi chính xác.</p>
-          </div>
-        </aside>
-      </div>
-    <?php endif; ?>
-
-    <?php if ($user): ?>
-      <section class="order-history-section">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <div>
-            <h2 class="h5 mb-1">Lịch sử đơn hàng</h2>
-            <p class="text-muted mb-0">Xem đơn hàng đã mua gần đây ngay trên trang giỏ hàng.</p>
-          </div>
-        </div>
-        <?php if (!empty($orderHistory)): ?>
-          <?php foreach ($orderHistory as $order): ?>
-            <div class="order-preview-card mb-3">
-              <div class="card-header d-flex justify-content-between align-items-center flex-column flex-md-row gap-2">
-                <div>
-                  <div class="fw-bold">Đơn hàng <?php echo h($order['order_number']); ?></div>
-                  <div class="text-muted small">Ngày: <?php echo h($order['created_at']); ?></div>
-                </div>
-                <div class="order-meta d-flex align-items-center gap-2 flex-wrap">
-                  <span class="badge bg-secondary">
-                    <?php echo h($order['status'] === 'new' ? 'Chờ xử lý' : ($order['status'] === 'confirmed' ? 'Đã xác nhận' : ($order['status'] === 'shipped' ? 'Đã giao' : ($order['status'] === 'cancelled' ? 'Đã huỷ' : ucfirst($order['status']))))); ?>
-                  </span>
-                  <span class="text-muted small">Tổng: <?php echo number_format($order['total_amount'], 0, ',', '.'); ?>₫</span>
-                  <?php if ($order['status'] === 'new'): ?>
-                    <a href="cart.php?action=cancel_order&order_id=<?php echo h($order['id']); ?>" class="btn btn-outline-danger btn-sm" onclick="return confirm('Bạn có chắc muốn huỷ đơn hàng này?');">Huỷ đơn</a>
-                  <?php endif; ?>
-                </div>
-              </div>
-              <div class="card-body">
-                <div class="table-responsive">
-                  <table class="table table-sm order-product-list mb-0">
-                    <thead class="table-light">
-                      <tr>
-                        <th>Sản phẩm</th>
-                        <th class="text-center">Số lượng</th>
-                        <th class="text-end">Thành&nbsp;tiền</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <?php foreach ($orderItemsByOrder[$order['id']] ?? [] as $item): ?>
-                        <tr>
-                          <td>
-                            <?php echo h($item['name']); ?>
-                            <div class="text-muted small">Mã: <?php echo h($item['sku']); ?></div>
-                          </td>
-                          <td class="text-center"><?php echo (int)$item['quantity']; ?></td>
-                          <td class="text-end"><?php echo number_format($item['total_price'], 0, ',', '.'); ?>₫</td>
-                        </tr>
-                      <?php endforeach; ?>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          <?php endforeach; ?>
-        <?php else: ?>
-          <div class="order-preview-card order-preview-empty">
-            <div class="text-muted">Bạn chưa có đơn hàng nào. Sau khi mua, lịch sử đơn hàng sẽ xuất hiện ở đây.</div>
-          </div>
-        <?php endif; ?>
-      </section>
-    <?php endif; ?>
-  </main>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const cartCountHeader = document.querySelector('.cart-count');
-      const cartTotalCount = document.getElementById('cart-total-count');
-      const cartTotalAmount = document.getElementById('cart-total-amount');
-      const cartItemRows = document.querySelectorAll('.cart-item-row');
-
-      // Format giá tiền VND
-      function formatCurrency(amount) {
-        return Math.round(amount).toLocaleString('vi-VN');
-      }
-
-      // Tính tổng tiền và số lượng
-      function updateCartTotals() {
-        let totalQty = 0;
-        let totalAmount = 0;
-
-        cartItemRows.forEach(row => {
-          const input = row.querySelector('.cart-qty-input');
-          const qty = parseInt(input.value, 10) || 0;
-          const price = parseFloat(row.dataset.price);
-          const lineTotal = qty * price;
-
-          totalQty += qty;
-          totalAmount += lineTotal;
-        });
-
-        // Update header icon giỏ hàng
-        if (cartCountHeader) {
-          cartCountHeader.textContent = totalQty;
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f3f3f3",
+                        "secondary-fixed-dim": "#c7c6c6",
+                        "outline": "#747878",
+                        "background": "#FDFBF7",
+                        "surface-bright": "#f9f9f9",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#1a1c1c",
+                        "primary-fixed": "#e5e2e1",
+                        "tertiary-fixed": "#e2e2e2",
+                        "tertiary": "#000000",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "on-secondary-container": "#646464",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-primary-container": "#858383",
+                        "on-error": "#ffffff",
+                        "primary-container": "#1c1b1b",
+                        "on-primary-fixed-variant": "#474746",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2f3131",
+                        "surface-container": "#eeeeee",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#5f5e5e",
+                        "secondary": "#5e5e5e",
+                        "surface-dim": "#dadada",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-secondary-fixed-variant": "#464747",
+                        "inverse-on-surface": "#f1f1f1",
+                        "secondary-fixed": "#e3e2e2",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-variant": "#e2e2e2",
+                        "on-tertiary-container": "#838484",
+                        "on-surface-variant": "#444748",
+                        "outline-variant": "#c4c7c7",
+                        "surface": "#FDFBF7",
+                        "primary": "#1A1A1A",
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "secondary-container": "#e3e2e2",
+                        "surface-container-high": "#e8e8e8",
+                        "tertiary-container": "#1a1c1c",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-background": "#1a1c1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "48px",
+                        "sm": "12px",
+                        "max-width": "1440px",
+                        "margin-mobile": "16px",
+                        "xl": "80px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "base": "8px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"],
+                        "label-sm": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "headline-lg": ["Inter", "sans-serif"]
+                    }
+                },
+            },
         }
+    </script>
+</head>
 
-        // Update tóm tắt
-        cartTotalCount.textContent = totalQty;
-        cartTotalAmount.textContent = formatCurrency(totalAmount);
-      }
+<body class="bg-background text-on-background antialiased">
+    <div class="grain-overlay"></div>
 
-      // Bắt change event của mỗi input số lượng
-      document.querySelectorAll('.cart-qty-input').forEach(input => {
-        input.addEventListener('change', function() {
-          const row = this.closest('.cart-item-row');
-          const itemId = this.dataset.itemId;
-          const stock = parseInt(row.dataset.stock, 10);
-          const price = parseFloat(row.dataset.price);
-          const errorDiv = row.querySelector('.cart-qty-error');
-          
-          let qty = parseInt(this.value, 10) || 0;
-          let errorMsg = '';
-
-          // Validate
-          if (isNaN(qty) || qty < 1) {
-            qty = 1;
-            errorMsg = 'Số lượng phải lớn hơn hoặc bằng 1.';
-          } else if (qty > stock) {
-            qty = stock;
-            errorMsg = 'Sản phẩm chỉ còn ' + stock + '.';
-          }
-
-          // Cập nhật input value
-          this.value = qty;
-
-          // Hiện lỗi nếu có
-          if (errorMsg) {
-            errorDiv.textContent = errorMsg;
-            errorDiv.style.display = 'block';
-            setTimeout(() => {
-              errorDiv.style.display = 'none';
-            }, 3000);
-          } else {
-            errorDiv.style.display = 'none';
-          }
-
-          // Update thành tiền dòng = qty * price
-          const lineTotal = qty * price;
-          const lineTotalSpan = row.querySelector('.cart-line-total');
-          lineTotalSpan.textContent = formatCurrency(lineTotal) + '₫';
-
-          // Update tổng tiền & số lượng
-          updateCartTotals();
-
-          // AJAX save: POST lên server để lưu thay đổi (không reload)
-          if (!errorMsg && qty > 0) {
-            const formData = new FormData();
-            formData.append('action', 'update');
-            formData.append('qty[' + itemId + ']', qty);
-
-            fetch('cart.php', {
-              method: 'POST',
-              body: formData
-            }).catch(err => {
-              console.error('Error saving cart:', err);
-            });
-          }
-        });
-
-        // Cũng bắt blur event để validate khi người dùng rời khỏi input
-        input.addEventListener('blur', function() {
-          const row = this.closest('.cart-item-row');
-          const stock = parseInt(row.dataset.stock, 10);
-          let qty = parseInt(this.value, 10) || 1;
-
-          if (qty < 1) qty = 1;
-          if (qty > stock) qty = stock;
-
-          if (this.value !== qty.toString()) {
-            this.value = qty;
-            this.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-        });
-      });
-
-      // Initialize totals on page load
-      updateCartTotals();
-    });
-  </script>
-      <footer class="footer">
-        <div class="site-footer">
-            <div class="top-footer">
-                <div class="container">
-                    <div class="row">
-                        <section class="widget-ft">
-                            <h4 class="title-menu">Thông tin</h4>
-                            <ul class="list-menu">
-                                <li class="li_menu">
-                                    <a href="./index.php">Trang chủ</a>
-                                </li>
-                                <li class="li_menu">
-                                    <a href="./about.php">Giới thiệu</a>
-                                </li>
-                                <li class="li_menu">
-                                    <a href="./Product/product.php">Sản phẩm</a>
-                                </li>
-                                <li class="li_menu"><a href="./news.php">Tin tức</a></li>
-                                <li class="li_menu"><a href="./contact.php">Liên hệ</a></li>
-                            </ul>
-                        </section>
-
-                        <section class="widget-ft">
-                            <h4 class="title-menu">Hỗ trợ</h4>
-                            <ul class="list-menu">
-                                <li class="li_menu">
-                                    <a href="./index.php">Trang chủ</a>
-                                </li>
-                                <li class="li_menu">
-                                    <a href="./about.php">Giới thiệu</a>
-                                </li>
-                                <li class="li_menu">
-                                    <a href="./Product/product.php">Sản phẩm</a>
-                                </li>
-                                <li class="li_menu"><a href="./news.php">Tin tức</a></li>
-                                <li class="li_menu"><a href="./contact.php">Liên hệ</a></li>
-                            </ul>
-                        </section>
-
-                        <section class="widget-ft">
-                            <h4 class="title-menu">Hướng dẫn</h4>
-                            <ul class="list-menu">
-                                <li class="li_menu">
-                                    <a href="./index.php">Trang chủ</a>
-                                </li>
-                                <li class="li_menu">
-                                    <a href="./about.php">Giới thiệu</a>
-                                </li>
-                                <li class="li_menu">
-                                    <a href="./Product/product.php">Sản phẩm</a>
-                                </li>
-                                <li class="li_menu"><a href="./news.php">Tin tức</a></li>
-                                <li class="li_menu"><a href="./contact.php">Liên hệ</a></li>
-                            </ul>
-                        </section>
-
-                        <section class="widget-ft">
-                            <h4 class="title-menu">Chính sách</h4>
-                            <ul class="list-menu">
-                                <li class="li_menu">
-                                    <a href="./index.php">Trang chủ</a>
-                                </li>
-                                <li class="li_menu">
-                                    <a href="./about.php">Giới thiệu</a>
-                                </li>
-                                <li class="li_menu">
-                                    <a href="./Product/product.php">Sản phẩm</a>
-                                </li>
-                                <li class="li_menu"><a href="./news.php">Tin tức</a></li>
-                                <li class="li_menu"><a href="./contact.php">Liên hệ</a></li>
-                            </ul>
-                        </section>
-
-                        <section class="wg-logo">
-                            <h4 class="title-menu">Liên hệ</h4>
-                            <ul class="contact">
-                                <li>
-                                    <span class="txt_content_child">
-                      <span
-                        ><i
-                          class="fa-solid fa-location-dot"
-                          aria-hidden="true"
-                        ></i
-                      ></span> 140B-Tổ 3, Ấp Xóm Chùa,Tỉnh Tây Ninh
-                                    </span>
-                                </li>
-                                <li class="sdt">
-                                    <span><i class="fa-solid fa-phone" aria-hidden="true"></i
-                    ></span>
-                                    <a href="tel:0338286525">0338286525</a>
-                                </li>
-                                <li class="sdt">
-                                    <span><i class="fa-solid fa-envelope"></i></span>
-                                    <a href="mailto:thanhloc29052006@gmail.com">thanhloc29052006@gmail.com</a
-                    >
-                  </li>
-                </ul>
-              </section>
+    <!-- TopNavBar -->
+    <nav class="w-full top-0 sticky z-40 bg-surface border-b border-tertiary-fixed" id="main-nav">
+        <div class="flex justify-between items-center px-margin-desktop py-[20px] max-w-max-width mx-auto">
+            <a class="font-display-lg text-2xl tracking-tighter text-primary" href="./index.php">
+                <img src="./assets/images/logo.jpg" alt="Quý Tộc 1800 Logo" class="h-8 w-auto" />
+            </a>
+            <div class="hidden md:flex gap-lg items-center">
+                <a class="font-label-md text-label-md uppercase tracking-widest text-secondary hover:text-primary pb-2 transition-all"
+                    href="./index.php">TRANG CHỦ</a>
+                <a class="font-label-md text-label-md uppercase tracking-widest text-secondary hover:text-primary pb-2 transition-all"
+                    href="./Product/product.php">SẢN PHẨM</a>
+                <a class="font-label-md text-label-md uppercase tracking-widest text-secondary hover:text-primary pb-2 transition-all"
+                    href="./about.php">GIỚI THIỆU</a>
+                <a class="font-label-md text-label-md uppercase tracking-widest text-secondary hover:text-primary pb-2 transition-all"
+                    href="./news.php">TIN TỨC</a>
+                <a class="font-label-md text-label-md uppercase tracking-widest text-secondary hover:text-primary pb-2 transition-all"
+                    href="./contact.php">LIÊN HỆ</a>
             </div>
-          </div>
+            <div class="flex items-center gap-md">
+                <form action="./Product/product.php" method="get" class="relative hidden sm:block">
+                    <input name="q"
+                        class="w-[250px] bg-transparent border-b border-outline-variant focus:border-primary focus:ring-0 text-sm py-1 pr-8 placeholder:text-secondary-fixed-dim font-label-sm"
+                        placeholder="Tìm kiếm..." type="text" />
+                    <button type="submit" class="absolute right-0 top-1/2 -translate-y-1/2 text-secondary text-lg">
+                        <span class="material-symbols-outlined">search</span>
+                    </button>
+                </form>
+                <a href="./cart.php" class="relative hover:opacity-70 transition-opacity">
+                    <span class="material-symbols-outlined text-primary">shopping_cart</span>
+                    <span class="absolute -top-2 -right-2 bg-primary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center cart-count"><?php echo cart_count(); ?></span>
+                </a>
+                <?php if ($user): ?>
+                    <a href="./account/profile.php" class="hover:opacity-70 transition-opacity flex items-center gap-1">
+                        <span class="material-symbols-outlined text-primary">account_circle</span>
+                        <span class="hidden lg:inline text-xs font-label-sm"><?php echo h($user['full_name']); ?></span>
+                    </a>
+                <?php else: ?>
+                    <a href="./account/login.php" class="hover:opacity-70 transition-opacity">
+                        <span class="material-symbols-outlined text-primary">login</span>
+                    </a>
+                <?php endif; ?>
+                <button class="md:hidden">
+                    <span class="material-symbols-outlined text-primary">menu</span>
+                </button>
+            </div>
         </div>
+    </nav>
 
-        <div class="mid-footer">
-          <div class="container">
-            <div class="row">
-              <div class="fot_copyright">
-                <span class="wsp"
-                  ><span
-                    >Cung cấp bởi <a href="javascript:;">Nhóm 7</a></span>
-                                    </span>
-                    </div>
-                    <nav class="fot_menu_copyright">
-                        <ul class="ul_menu_fot">
-                            <li>
-                                <a href="./index.php" title="Trang chủ">Trang chủ</a>
-                            </li>
-                            <li>
-                                <a href="./about.php" title="Giới thiệu">Giới thiệu</a>
-                            </li>
-                            <li>
-                                <a href="./Product/product.php" title="Sản phẩm">Sản phẩm</a
-                    >
-                  </li>
-                  <li><a href="./news.php" title="Tin tức">Tin tức</a></li>
-                            <li><a href="./contact.php" title="Liên hệ">Liên hệ</a></li>
-                        </ul>
-                    </nav>
-                    <div class="pay_footer">
-                        <ul class="follow_option">
-                            <li>
-                                <a href="#"><img src="./assets/images/pay_1.webp" alt="Payment" /></a>
-                            </li>
-                            <li>
-                                <a href="#"><img src="./assets/images/pay_2.webp" alt="Payment" /></a>
-                            </li>
-                            <li>
-                                <a href="#"><img src="./assets/images/pay_3.webp" alt="Payment" /></a>
-                            </li>
-                            <li>
-                                <a href="#"><img src="./assets/images/pay_4.webp" alt="Payment" /></a>
-                            </li>
-                            <li>
-                                <a href="#"><img src="./assets/images/pay_5.webp" alt="Payment" /></a>
-                            </li>
-                            <li>
-                                <a href="#"><img src="./assets/images/pay_6.webp" alt="Payment" /></a>
-                            </li>
-                            <li>
-                                <a href="#"><img src="./assets/images/pay_7.webp" alt="Payment" /></a>
-                            </li>
-                        </ul>
-                    </div>
-                    <a href="#" id="back-to-top" class="backtop" title="Lên đầu trang">
-                        <i class="fa-solid fa-angle-up" aria-hidden="true"></i>
+    <main>
+        <!-- Breadcrumb -->
+        <section class="max-w-max-width mx-auto px-margin-desktop py-4 border-b border-black/5">
+            <div class="flex items-center gap-2 text-[11px] font-label-sm uppercase tracking-widest text-secondary">
+                <a href="./index.php" class="hover:text-primary transition-colors">Trang chủ</a>
+                <span class="material-symbols-outlined text-sm">chevron_right</span>
+                <span class="text-primary">Giỏ hàng</span>
+            </div>
+        </section>
+
+        <!-- Cart Content -->
+        <section class="max-w-max-width mx-auto px-margin-desktop py-12">
+
+            <!-- User Info / Login Notice -->
+            <?php if ($user): ?>
+                <div class="flex items-center gap-3 mb-6 p-4 bg-surface-container border border-black/5">
+                    <span class="material-symbols-outlined text-primary">person</span>
+                    <span class="text-sm">Giỏ hàng của: <strong><?php echo h($user['full_name'] ?? $user['name'] ?? 'Khách'); ?></strong>
+                    (<?php echo h($user['email'] ?? ''); ?>)</span>
+                </div>
+            <?php else: ?>
+                <div class="flex items-center gap-3 mb-6 p-4 bg-error-container border border-error/20">
+                    <span class="material-symbols-outlined text-error">warning</span>
+                    <span class="text-sm">Bạn chưa đăng nhập. <a href="<?php echo h(app_rel_url('account/login.php') . '?redirect=' . urlencode(app_url('cart.php'))); ?>" class="font-semibold underline">Đăng nhập</a> để thanh toán nhanh hơn.</span>
+                </div>
+            <?php endif; ?>
+
+            <?php if (empty($items)): ?>
+                <!-- Empty Cart -->
+                <div class="text-center py-20 border border-black/5 bg-white">
+                    <span class="material-symbols-outlined text-6xl text-black/10 mb-4">shopping_cart</span>
+                    <h2 class="text-xl font-light mb-3 text-secondary">Giỏ hàng trống</h2>
+                    <p class="text-sm text-secondary mb-6">Bạn chưa có sản phẩm nào trong giỏ hàng.</p>
+                    <a href="./Product/product.php"
+                        class="inline-flex items-center gap-2 bg-primary text-white px-8 py-3 text-[11px] font-bold uppercase tracking-widest hover:bg-neutral-800 transition-colors">
+                        <span class="material-symbols-outlined text-sm">arrow_back</span>
+                        Tiếp tục mua sắm
                     </a>
                 </div>
+            <?php else: ?>
+                <!-- Cart Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Cart Items (2 cols) -->
+                    <div class="lg:col-span-2">
+                        <form method="post" action="cart.php?action=update">
+                            <!-- Cart Table -->
+                            <div class="overflow-x-auto mb-6">
+                                <table class="w-full bg-white border border-black/5">
+                                    <thead>
+                                        <tr class="border-b border-black/10">
+                                            <th class="text-left p-4 text-[10px] font-bold uppercase tracking-widest text-black/40">Sản phẩm</th>
+                                            <th class="text-center p-4 text-[10px] font-bold uppercase tracking-widest text-black/40">Đơn giá</th>
+                                            <th class="text-center p-4 text-[10px] font-bold uppercase tracking-widest text-black/40">Số lượng</th>
+                                            <th class="text-right p-4 text-[10px] font-bold uppercase tracking-widest text-black/40">Thành tiền</th>
+                                            <th class="p-4"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php foreach ($items as $item): ?>
+                                            <tr class="border-b border-black/5 cart-item-row" data-item-id="<?php echo h($item['id']); ?>" data-price="<?php echo (float)$item['sale_price']; ?>" data-stock="<?php echo (int)$item['quantity']; ?>">
+                                                <td class="p-4">
+                                                    <div class="flex items-center gap-4">
+                                                        <a href="./Product/pages/product_detail.php?id=<?php echo h($item['id']); ?>" class="flex-none w-20 h-20 overflow-hidden bg-surface-container">
+                                                            <img src="<?php echo h(normalizeAssetUrl($item['image'] ?: 'assets/images/product/sample1.jpg')); ?>" alt="<?php echo h($item['name']); ?>" class="w-full h-full object-cover" />
+                                                        </a>
+                                                        <div>
+                                                            <h3 class="text-sm font-semibold leading-snug mb-1">
+                                                                <a href="./Product/pages/product_detail.php?id=<?php echo h($item['id']); ?>" class="text-primary hover:text-secondary transition-colors"><?php echo h($item['name']); ?></a>
+                                                            </h3>
+                                                            <div class="text-[11px] text-secondary space-x-2">
+                                                                <span>Mã: <?php echo h($item['sku']); ?></span>
+                                                                <span><?php echo h($item['category_name']); ?></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="text-center p-4 text-sm font-medium whitespace-nowrap"><?php echo number_format($item['sale_price'], 0, ',', '.'); ?>₫</td>
+                                                <td class="text-center p-4">
+                                                    <div class="flex flex-col items-center gap-1">
+                                                        <input type="number" name="qty[<?php echo h($item['id']); ?>]" min="1" max="<?php echo (int)$item['quantity']; ?>" value="<?php echo max(1, min((int)$item['cart_quantity'], (int)$item['quantity'])); ?>"
+                                                            class="w-20 h-9 text-center border border-outline-variant bg-transparent focus:border-primary focus:ring-0 text-sm cart-qty-input" data-item-id="<?php echo h($item['id']); ?>" />
+                                                        <span class="text-[10px] text-secondary">Còn <?php echo (int)$item['quantity']; ?></span>
+                                                        <div class="text-error text-[11px] cart-qty-error" style="display:none;"></div>
+                                                    </div>
+                                                </td>
+                                                <td class="text-right p-4 text-sm font-bold whitespace-nowrap cart-line-total" data-item-id="<?php echo h($item['id']); ?>"><?php echo number_format($item['line_total'], 0, ',', '.'); ?>₫</td>
+                                                <td class="text-center p-4">
+                                                    <a href="cart.php?action=remove&id=<?php echo h($item['id']); ?>"
+                                                        class="text-secondary hover:text-error transition-colors">
+                                                        <span class="material-symbols-outlined text-xl">close</span>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        <?php endforeach; ?>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Cart Actions -->
+                            <div class="flex flex-wrap gap-3 mb-6">
+                                <a href="cart.php?action=clear"
+                                    class="inline-flex items-center gap-2 border border-black/10 px-5 py-2.5 text-[11px] font-bold uppercase tracking-widest hover:bg-error hover:text-white hover:border-error transition-all"
+                                    onclick="return confirm('Xóa toàn bộ giỏ hàng?');">
+                                    <span class="material-symbols-outlined text-sm">delete</span>
+                                    Xóa giỏ hàng
+                                </a>
+                                <button type="submit"
+                                    class="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 text-[11px] font-bold uppercase tracking-widest hover:bg-neutral-800 transition-colors">
+                                    <span class="material-symbols-outlined text-sm">sync</span>
+                                    Cập nhật giỏ hàng
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Order Summary Sidebar -->
+                    <aside class="lg:sticky lg:top-24 self-start">
+                        <div class="bg-white border border-black/5 p-6">
+                            <h3 class="text-sm font-bold uppercase tracking-widest mb-6 pb-3 border-b border-black/10">Tóm tắt đơn hàng</h3>
+
+                            <div class="flex justify-between items-center py-3 border-b border-black/5">
+                                <span class="text-sm text-secondary">Tổng số sản phẩm:</span>
+                                <span class="text-sm font-bold" id="cart-total-count"><?php echo cart_count(); ?></span>
+                            </div>
+
+                            <div class="flex justify-between items-center py-4">
+                                <span class="text-base font-semibold">Tổng tạm tính:</span>
+                                <span class="text-lg font-bold" id="cart-total-amount"><?php echo number_format($total, 0, ',', '.'); ?></span><span class="text-lg font-bold">₫</span>
+                            </div>
+
+                            <?php if (!$user): ?>
+                                <div class="p-3 bg-error-container text-sm mb-4">
+                                    Bạn cần <a href="<?php echo h(app_rel_url('account/login.php') . '?redirect=' . urlencode(app_url('cart.php'))); ?>" class="font-semibold underline">đăng nhập</a> để thanh toán.
+                                </div>
+                            <?php endif; ?>
+
+                            <div class="space-y-3 mt-4">
+                                <a href="checkout.php"
+                                    class="block w-full bg-primary text-white text-center py-3.5 text-[11px] font-bold uppercase tracking-widest hover:bg-neutral-800 transition-colors">
+                                    Tiến hành thanh toán
+                                </a>
+                                <a href="./Product/product.php"
+                                    class="block w-full text-center py-3 border border-black/10 text-[11px] font-bold uppercase tracking-widest text-primary hover:bg-surface-container transition-colors">
+                                    Tiếp tục mua sắm
+                                </a>
+                            </div>
+
+                            <p class="text-[11px] text-secondary mt-4 leading-relaxed">Bạn có thể điều chỉnh số lượng sản phẩm, sau đó bấm Cập nhật giỏ hàng để lưu thay đổi.</p>
+                        </div>
+                    </aside>
+                </div>
+            <?php endif; ?>
+
+            <!-- Order History -->
+            <?php if ($user): ?>
+                <section class="mt-16 pt-12 border-t border-black/10">
+                    <div class="mb-8">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-black/40 mb-2">Lịch sử mua hàng</p>
+                        <h2 class="text-2xl font-light">Đơn Hàng Gần Đây</h2>
+                    </div>
+
+                    <?php if (!empty($orderHistory)): ?>
+                        <div class="space-y-4">
+                            <?php foreach ($orderHistory as $order): ?>
+                                <div class="bg-white border border-black/5 overflow-hidden">
+                                    <!-- Order Header -->
+                                    <div class="flex flex-wrap items-center justify-between gap-4 p-5 border-b border-black/5 bg-surface-container-low">
+                                        <div>
+                                            <div class="text-sm font-bold">Đơn hàng <?php echo h($order['order_number']); ?></div>
+                                            <div class="text-[11px] text-secondary">Ngày: <?php echo h($order['created_at']); ?></div>
+                                        </div>
+                                        <div class="flex items-center gap-3 flex-wrap">
+                                            <?php
+                                            $statusText = match($order['status']) {
+                                                'new' => 'Chờ xử lý',
+                                                'confirmed' => 'Đã xác nhận',
+                                                'shipped' => 'Đã giao',
+                                                'cancelled' => 'Đã huỷ',
+                                                default => ucfirst($order['status'])
+                                            };
+                                            $statusClass = match($order['status']) {
+                                                'new' => 'bg-yellow-100 text-yellow-800',
+                                                'confirmed' => 'bg-blue-100 text-blue-800',
+                                                'shipped' => 'bg-green-100 text-green-800',
+                                                'cancelled' => 'bg-red-100 text-red-800',
+                                                default => 'bg-gray-100 text-gray-800'
+                                            };
+                                            ?>
+                                            <span class="px-3 py-1 text-[10px] font-bold uppercase tracking-widest <?php echo $statusClass; ?>"><?php echo h($statusText); ?></span>
+                                            <span class="text-sm font-medium">Tổng: <?php echo number_format($order['total_amount'], 0, ',', '.'); ?>₫</span>
+                                            <?php if ($order['status'] === 'new'): ?>
+                                                <a href="cart.php?action=cancel_order&order_id=<?php echo h($order['id']); ?>"
+                                                    class="px-3 py-1 text-[10px] font-bold uppercase tracking-widest border border-error text-error hover:bg-error hover:text-white transition-all"
+                                                    onclick="return confirm('Bạn có chắc muốn huỷ đơn hàng này?');">Huỷ đơn</a>
+                                            <?php endif; ?>
+                                        </div>
+                                    </div>
+                                    <!-- Order Items -->
+                                    <div class="overflow-x-auto">
+                                        <table class="w-full">
+                                            <thead>
+                                                <tr class="border-b border-black/5">
+                                                    <th class="text-left p-3 text-[10px] font-bold uppercase tracking-widest text-black/40">Sản phẩm</th>
+                                                    <th class="text-center p-3 text-[10px] font-bold uppercase tracking-widest text-black/40">Số lượng</th>
+                                                    <th class="text-right p-3 text-[10px] font-bold uppercase tracking-widest text-black/40">Thành tiền</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <?php foreach ($orderItemsByOrder[$order['id']] ?? [] as $item): ?>
+                                                    <tr class="border-b border-black/5 last:border-b-0">
+                                                        <td class="p-3">
+                                                            <div class="text-sm font-medium"><?php echo h($item['name']); ?></div>
+                                                            <div class="text-[11px] text-secondary">Mã: <?php echo h($item['sku']); ?></div>
+                                                        </td>
+                                                        <td class="text-center p-3 text-sm"><?php echo (int)$item['quantity']; ?></td>
+                                                        <td class="text-right p-3 text-sm font-medium"><?php echo number_format($item['total_price'], 0, ',', '.'); ?>₫</td>
+                                                    </tr>
+                                                <?php endforeach; ?>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php else: ?>
+                        <div class="text-center py-12 bg-white border border-black/5">
+                            <span class="material-symbols-outlined text-4xl text-black/10 mb-3">receipt_long</span>
+                            <p class="text-sm text-secondary">Bạn chưa có đơn hàng nào. Sau khi mua, lịch sử đơn hàng sẽ xuất hiện ở đây.</p>
+                        </div>
+                    <?php endif; ?>
+                </section>
+            <?php endif; ?>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer bg-[#1a1c1c] text-white pt-12 mt-16 font-sans">
+        <div class="site-footer">
+            <div class="top-footer max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-white/10 pb-12">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 lg:grid-cols-5 gap-8">
+                    
+                    <div class="widget-ft">
+                        <h4 class="title-menu font-bold text-sm uppercase tracking-widest mb-6">
+                            <a role="button" class="flex justify-between items-center w-full md:cursor-auto" data-toggle="collapse" aria-expanded="false" data-target="#collapseListMenu01" aria-controls="collapseListMenu01">
+                                Thông tin <i class="fa fa-plus md:hidden text-white/50" aria-hidden="true"></i>
+                            </a>
+                        </h4>
+                        <div class="block" id="collapseListMenu01">
+                            <ul class="list-menu space-y-3">
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="./index.php">Trang chủ</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="./about.php">Về Quý Tộc 1800</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="./Product/product.php">Sản phẩm nổi bật</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="./news.php">Tin tức & Sự kiện</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="./contact.php">Liên hệ với chúng tôi</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="widget-ft">
+                        <h4 class="title-menu font-bold text-sm uppercase tracking-widest mb-6">
+                            <a role="button" class="flex justify-between items-center w-full md:cursor-auto" data-toggle="collapse" aria-expanded="false" data-target="#collapseListMenu02" aria-controls="collapseListMenu02">
+                                Hỗ trợ <i class="fa fa-plus md:hidden text-white/50" aria-hidden="true"></i>
+                            </a>
+                        </h4>
+                        <div class="block" id="collapseListMenu02">
+                            <ul class="list-menu space-y-3">
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Tìm kiếm</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="./contact.php">Góp ý, khiếu nại</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="./account/login.php">Đăng nhập tài khoản</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="./account/register.php">Đăng ký tài khoản</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="./cart.php">Giỏ hàng của bạn</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="widget-ft">
+                        <h4 class="title-menu font-bold text-sm uppercase tracking-widest mb-6">
+                            <a role="button" class="flex justify-between items-center w-full md:cursor-auto" data-toggle="collapse" aria-expanded="false" data-target="#collapseListMenu03" aria-controls="collapseListMenu03">
+                                Hướng dẫn <i class="fa fa-plus md:hidden text-white/50" aria-hidden="true"></i>
+                            </a>
+                        </h4>
+                        <div class="time_work block" id="collapseListMenu03">
+                            <ul class="list-menu space-y-3">
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Hướng dẫn mua hàng</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Hướng dẫn thanh toán</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Hướng dẫn giao nhận</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Điều khoản dịch vụ</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Câu hỏi thường gặp</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="widget-ft">
+                        <h4 class="title-menu font-bold text-sm uppercase tracking-widest mb-6">
+                            <a role="button" class="flex justify-between items-center w-full md:cursor-auto" data-toggle="collapse" aria-expanded="false" data-target="#collapseListMenu04" aria-controls="collapseListMenu04">
+                                Chính sách <i class="fa fa-plus md:hidden text-white/50" aria-hidden="true"></i>
+                            </a>
+                        </h4>
+                        <div class="time_work block" id="collapseListMenu04">
+                            <ul class="list-menu space-y-3">
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Chính sách bảo mật</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Chính sách vận chuyển</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Chính sách đổi trả</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Chính sách bảo hành</a></li>
+                                <li class="li_menu"><a class="text-sm text-white/70 hover:text-white transition-colors" href="#">Quy định sử dụng</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="wg-logo md:col-span-1">
+                        <h4 class="title-menu icon_none_first font-bold text-sm uppercase tracking-widest mb-6">
+                            <a>Liên hệ</a>
+                        </h4>
+                        <ul class="contact space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="txt_content_child flex gap-3">
+                                    <span class="mt-1 opacity-60"><i class="fa fa-map-marker" aria-hidden="true"></i></span>
+                                    <span class="text-sm text-white/70 leading-relaxed">Tầng 6 - Tòa nhà Ladeco - 266 Đội Cấn, Hà Nội</span>
+                                </span>
+                            </li>
+                            <li class="sdt flex items-center gap-3">
+                                <span class="opacity-60"><i class="fa fa-phone" aria-hidden="true"></i></span>
+                                <a class="text-sm text-white/70 hover:text-white transition-colors" href="tel:19006750">1900 6750</a>
+                            </li>
+                            <li class="sdt flex items-center gap-3">
+                                <span class="opacity-60"><i class="fa fa-envelope-o" aria-hidden="true"></i></span>
+                                <a class="text-sm text-white/70 hover:text-white transition-colors" href="mailto:support@sapo.vn"> support@sapo.vn</a>
+                            </li>					
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="mid-footer max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative">
+                <div class="flex flex-col lg:flex-row justify-between items-center gap-6">
+                    <div class="fot_copyright">
+                        <span class="wsp text-sm text-white/50"><span class="mobile"><a class="hover:text-white" target="_blank" href="https://www.sapo.vn/thiet-ke-website-ban-hang.html?utm_source=themes&amp;utm_campaign=themes_footer_4032026&amp;utm_medium=referral&amp;utm_content=link_web_website_ban_hang">Website bán hàng</a> thiết kế bởi Sapo</span></span>
+                    </div>
+                    
+                    <div class="fot_menu_copyright hidden md:block">
+                        <ul class="ul_menu_fot flex flex-wrap gap-6 justify-center">
+                            <li><a class="text-sm text-white/50 hover:text-white transition-colors uppercase tracking-wider" href="./index.php" title="Trang chủ">Trang chủ</a></li>
+                            <li><a class="text-sm text-white/50 hover:text-white transition-colors uppercase tracking-wider" href="./about.php" title="Giới thiệu">Giới thiệu</a></li>
+                            <li><a class="text-sm text-white/50 hover:text-white transition-colors uppercase tracking-wider" href="./Product/product.php" title="Sản phẩm">Sản phẩm</a></li>
+                            <li><a class="text-sm text-white/50 hover:text-white transition-colors uppercase tracking-wider" href="./news.php" title="Tin tức">Tin tức</a></li>
+                            <li><a class="text-sm text-white/50 hover:text-white transition-colors uppercase tracking-wider" href="./contact.php" title="Liên hệ">Liên hệ</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="pay_footer">
+                        <ul class="follow_option flex flex-wrap gap-2 justify-center">
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_1.png?1773133712734" alt="Pay"></a></li>
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_2.png?1773133712734" alt="Pay"></a></li>
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_3.png?1773133712734" alt="Pay"></a></li>
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_4.png?1773133712734" alt="Pay"></a></li>
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_5.png?1773133712734" alt="Pay"></a></li>
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_6.png?1773133712734" alt="Pay"></a></li>
+                            <li><a href="#"><img class="h-6" src="//bizweb.dktcdn.net/100/004/366/themes/900241/assets/pay_7.png?1773133712734" alt="Pay"></a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <a href="#" id="back-to-top" class="backtop absolute right-4 lg:right-8 top-8 w-10 h-10 bg-white/10 hover:bg-white text-white/80 hover:text-black flex items-center justify-center rounded-full transition-all" title="Lên đầu trang"><i class="fa fa-angle-up text-lg" aria-hidden="true"></i></a>
             </div>
         </div>
-        </div>
     </footer>
-        <script src="<?php echo h(asset_versioned_url('./assets/js/auth.js')); ?>"></script>
-    <script src="./assets/js/auth.security.enforcer.js"></script>
+
+    <?php if ($user): ?>
+        <script>
+            window.SERVER_AUTH_STATE = {
+                loggedIn: true,
+                user: {
+                    name: <?php echo json_encode($user['full_name'] ?? $user['name'] ?? ''); ?>,
+                    email: <?php echo json_encode($user['email'] ?? ''); ?>
+                }
+            };
+        </script>
+    <?php endif; ?>
+    <script>
+        window.SERVER_CART_COUNT = <?php echo (int)cart_count(); ?>;
+    </script>
+    <script src="<?php echo h(asset_versioned_url('./assets/js/auth.js')); ?>"></script>
     <script src="./assets/js/auth.security.enforcer.js"></script>
     <script src="<?php echo h(asset_versioned_url('./assets/js/auth.modal.bridge.js')); ?>"></script>
-
-    <script src="./assets/js/products.seed.js"></script>
     <script src="<?php echo h(asset_versioned_url('./assets/js/store.js')); ?>"></script>
     <script src="<?php echo h(asset_versioned_url('./assets/js/ui.js')); ?>"></script>
+
     <script>
-      (function (w, d) {
-        var serverCount = <?php echo (int)cart_count(); ?>;
-        var isEmptyCart = <?php echo empty($items) ? 'true' : 'false'; ?>;
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartCountEls = document.querySelectorAll('.cart-count');
+            const cartTotalCount = document.getElementById('cart-total-count');
+            const cartTotalAmount = document.getElementById('cart-total-amount');
+            const cartItemRows = document.querySelectorAll('.cart-item-row');
 
-        // Trang cart luôn ưu tiên số lượng do server render.
-        w.SERVER_CART_COUNT = serverCount;
-        w.SERVER_CART_COUNT_SOURCE = 'server';
-        d.querySelectorAll('.cart-count, #cartCount').forEach(function (el) {
-          if (el) el.textContent = String(serverCount);
-        });
-
-        // Nếu giỏ server đã trống thì dọn localStorage theo user để tránh kéo badge cũ.
-        if (isEmptyCart && w.AUTH?.getCurrentUser) {
-          try {
-            var user = w.AUTH.getCurrentUser();
-            var email = user && user.email ? String(user.email).toLowerCase() : '';
-            if (email) {
-              localStorage.removeItem('sv_cart_user_' + email);
+            function formatCurrency(amount) {
+                return Math.round(amount).toLocaleString('vi-VN');
             }
-          } catch (_) {}
-        }
 
-        try {
-          w.dispatchEvent(new CustomEvent('cart:changed'));
-        } catch (_) {}
-      })(window, document);
+            function updateCartTotals() {
+                let totalQty = 0;
+                let totalAmount = 0;
+
+                cartItemRows.forEach(row => {
+                    const input = row.querySelector('.cart-qty-input');
+                    const qty = parseInt(input.value, 10) || 0;
+                    const price = parseFloat(row.dataset.price);
+                    const lineTotal = qty * price;
+
+                    totalQty += qty;
+                    totalAmount += lineTotal;
+                });
+
+                cartCountEls.forEach(el => el.textContent = totalQty);
+                if (cartTotalCount) cartTotalCount.textContent = totalQty;
+                if (cartTotalAmount) cartTotalAmount.textContent = formatCurrency(totalAmount);
+            }
+
+            document.querySelectorAll('.cart-qty-input').forEach(input => {
+                input.addEventListener('change', function() {
+                    const row = this.closest('.cart-item-row');
+                    const itemId = this.dataset.itemId;
+                    const stock = parseInt(row.dataset.stock, 10);
+                    const price = parseFloat(row.dataset.price);
+                    const errorDiv = row.querySelector('.cart-qty-error');
+
+                    let qty = parseInt(this.value, 10) || 0;
+                    let errorMsg = '';
+
+                    if (isNaN(qty) || qty < 1) {
+                        qty = 1;
+                        errorMsg = 'Số lượng phải >= 1.';
+                    } else if (qty > stock) {
+                        qty = stock;
+                        errorMsg = 'Chỉ còn ' + stock + ' sản phẩm.';
+                    }
+
+                    this.value = qty;
+
+                    if (errorMsg) {
+                        errorDiv.textContent = errorMsg;
+                        errorDiv.style.display = 'block';
+                        setTimeout(() => { errorDiv.style.display = 'none'; }, 3000);
+                    } else {
+                        errorDiv.style.display = 'none';
+                    }
+
+                    const lineTotal = qty * price;
+                    const lineTotalSpan = row.querySelector('.cart-line-total');
+                    lineTotalSpan.textContent = formatCurrency(lineTotal) + '₫';
+
+                    updateCartTotals();
+
+                    if (!errorMsg && qty > 0) {
+                        const formData = new FormData();
+                        formData.append('action', 'update');
+                        formData.append('qty[' + itemId + ']', qty);
+
+                        fetch('cart.php', {
+                            method: 'POST',
+                            body: formData
+                        }).catch(err => {
+                            console.error('Error saving cart:', err);
+                        });
+                    }
+                });
+
+                input.addEventListener('blur', function() {
+                    const row = this.closest('.cart-item-row');
+                    const stock = parseInt(row.dataset.stock, 10);
+                    let qty = parseInt(this.value, 10) || 1;
+
+                    if (qty < 1) qty = 1;
+                    if (qty > stock) qty = stock;
+
+                    if (this.value !== qty.toString()) {
+                        this.value = qty;
+                        this.dispatchEvent(new Event('change', { bubbles: true }));
+                    }
+                });
+            });
+
+            updateCartTotals();
+        });
     </script>
 
+    <script>
+        (function (w, d) {
+            var serverCount = <?php echo (int)cart_count(); ?>;
+            var isEmptyCart = <?php echo empty($items) ? 'true' : 'false'; ?>;
+
+            w.SERVER_CART_COUNT = serverCount;
+            w.SERVER_CART_COUNT_SOURCE = 'server';
+            d.querySelectorAll('.cart-count').forEach(function (el) {
+                if (el) el.textContent = String(serverCount);
+            });
+
+            if (isEmptyCart && w.AUTH?.getCurrentUser) {
+                try {
+                    var user = w.AUTH.getCurrentUser();
+                    var email = user && user.email ? String(user.email).toLowerCase() : '';
+                    if (email) {
+                        localStorage.removeItem('sv_cart_user_' + email);
+                    }
+                } catch (_) {}
+            }
+
+            try {
+                w.dispatchEvent(new CustomEvent('cart:changed'));
+            } catch (_) {}
+        })(window, document);
+    </script>
 </body>
+
 </html>

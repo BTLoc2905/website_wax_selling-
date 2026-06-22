@@ -12,7 +12,7 @@ function db_connect() {
                 if (!$fallback->query("CREATE DATABASE IF NOT EXISTS `$dbName` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci")) {
                     die('Kết nối CSDL thất bại: ' . $conn->connect_error);
                 }
-                $fallback->select_db($dbName);
+               $fallback->select_db($dbName);
                 $conn = $fallback;
             } else {
                 die('Kết nối CSDL thất bại: ' . $conn->connect_error);
